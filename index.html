@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172d3a">
+<meta name="description" content="MY GROWTH — agenda harian otomatis untuk freelance, project, Japanese, income, dan personal branding.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>MY GROWTH</title>
+<style>
+:root{--navy:#0b2438;--navy2:#123c55;--orange:#F89530;--cream:#f4f6f8;--ink:#172633;--muted:#71808a;--line:#e3e9ed;--green:#18845b;--red:#b94b4b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif; padding-bottom:24px}
+header{background:linear-gradient(135deg,#0b2438 0%,#123c55 100%);color:white;padding:22px 18px 20px;border-radius:0 0 25px 25px;box-shadow:0 12px 28px #0b24381c}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:2px;color:#b9cbd3;font-weight:700}.logo{font-size:25px;font-weight:850;letter-spacing:.5px}.date{font-size:12px;color:#c7d4da}
+.wrap{max-width:1120px;margin:auto;padding:0 14px 100px}.hero{margin-top:16px;background:var(--navy2);padding:16px;border-radius:18px}.hero h1{font-size:22px;line-height:1.2;margin:4px 0 8px}.hero p{margin:0;color:#d1dce1;font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:#203c4b;padding:12px;border-radius:13px}.stat small{display:block;color:#b9cbd3}.stat strong{font-size:20px;color:white}
+nav{display:flex;gap:7px;overflow:auto;padding:14px 0 10px;position:sticky;top:0;background:var(--cream);z-index:5}
+nav button{border:0;background:#e8e9e5;color:#53616a;padding:9px 12px;border-radius:999px;white-space:nowrap;font-weight:700}nav button.active{background:var(--navy);color:white;box-shadow:0 4px 12px #0b243826}
+section{display:none}section.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0;box-shadow:0 5px 20px #1c303b0a}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--navy);color:white;font-weight:750;cursor:pointer;transition:transform .15s,opacity .15s}.btn:active{transform:scale(.98)}.btn.secondary{background:#edf0ef;color:var(--navy)}.btn.orange{background:var(--orange);color:#302516}.btn.small{padding:8px 10px;font-size:12px}.pill{font-size:11px;background:#fff1df;color:#8a5318;padding:4px 8px;border-radius:99px;font-weight:750}
+.progress{height:9px;background:#edf0ef;border-radius:99px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--green);width:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f1ef}.task:last-child{border:0}.task input{width:18px;height:18px;accent-color:var(--green);margin-top:2px}.task label{flex:1}.task.done label{text-decoration:line-through;color:#87939a}
+input,textarea,select{font:inherit;border:1px solid #dce1df;border-radius:10px;padding:10px;width:100%;background:white;color:var(--ink)}label.field{display:block;font-size:12px;font-weight:700;color:#596872;margin:10px 0 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.day{padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff}.day b{display:block}.day small{color:var(--muted)}.day.rest{background:#f1f0eb}
+.money{font-size:26px;font-weight:850}.barline{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid #f0f1ef}
+footer{text-align:center;color:#849099;font-size:11px;padding:25px 0}
+@media(min-width:760px){header{padding:28px max(28px,calc((100% - 1080px)/2)) 24px}.hero{padding:22px}.hero h1{font-size:30px}.stats{grid-template-columns:repeat(2,minmax(150px,220px))}.wrap{padding:0 24px 60px}.card{padding:21px}nav{padding:18px 0 12px}nav button{padding:10px 17px}}
+@media(max-width:600px){body{padding-bottom:88px}.wrap{padding-left:12px;padding-right:12px}.hero h1{font-size:23px}.stats{gap:8px}.stat{padding:11px}nav{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px #0b243814;z-index:20;gap:6px;justify-content:flex-start}nav button{font-size:11px;padding:10px 12px;flex:0 0 auto} .grid2{gap:8px}.card{padding:14px;margin:10px 0}.row{align-items:flex-start}.btn{min-height:42px}}
+
+
+.agenda-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.agenda-item{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.agenda-time{font-size:12px;font-weight:800;color:var(--navy);line-height:1.35}
+.agenda-content{min-width:0}
+.agenda-content b{display:block;font-size:14px}
+.agenda-content small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.agenda-item.current{border:2px solid var(--orange);background:#fffaf3}
+.agenda-item.completed{opacity:.62}
+.agenda-item.completed b{text-decoration:line-through}
+.agenda-status{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;color:#8a5318;background:#fff1df;border-radius:99px;padding:3px 7px}
+.agenda-item input{width:18px;height:18px;accent-color:var(--green);margin:2px 0 0}
+.agenda-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.agenda-next{background:#fff4e7;border:1px solid #f8dfc1;border-radius:12px;padding:12px;margin-top:10px}
+.agenda-next strong{display:block;color:#75430f}
+.time-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.agenda-item{grid-template-columns:68px 1fr;padding:10px}.agenda-time{font-size:11px}}
+
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">YOUR PERSONAL OPERATING SYSTEM</div><div class="logo">MY GROWTH.</div></div><div class="date" id="today"></div></div>
+<div class="hero"><div class="pill">30-DAY BUILDING HABIT</div><h1>Build your future,<br>one day at a time.</h1><p>Freelance • Japanese • Portfolio • Personal branding</p>
+<div class="stats"><div class="stat"><small>Freelance income</small><strong id="totalIncome">Rp0</strong></div><div class="stat"><small>Target bulanan</small><strong>Rp1.000.000</strong></div></div></div></header>
+<div class="wrap">
+<nav id="nav">
+<button class="active" data-tab="home">Home</button><button data-tab="schedule">Jadwal</button><button data-tab="tracker">30 Hari</button><button data-tab="project">Coffee Shop</button><button data-tab="income">Income</button><button data-tab="brand">Branding</button><button data-tab="instagram">Instagram</button>
+</nav>
+<section id="home" class="active">
+<div class="card">
+<div class="agenda-head"><h2>Agenda hari ini</h2><span class="pill" id="todayType">—</span></div>
+<h3 id="todayTask">Memuat agenda...</h3><p class="muted" id="todayDesc"></p>
+<div class="agenda-next" id="nextAction"><strong>Langkah berikutnya</strong><span class="muted">Menyiapkan agenda...</span></div>
+<div class="agenda-list" id="todayAgenda"></div>
+<div class="row" style="margin-top:12px"><span class="muted">Timer fokus 60 menit</span><button class="btn small" id="startSession">Mulai timer</button></div>
+<p class="muted" id="timer">Timer belum dimulai.</p>
+</div>
+<div class="card"><div class="row"><h2>Target 30 hari</h2><strong id="streakCount">0/30</strong></div><div class="progress"><i id="overallProgress"></i></div><p class="muted">Centang hari produktif di tab 30 Hari. Selasa dan Kamis adalah hari kelas Jepang, bukan hari freelance.</p></div>
+<div class="card"><h2>Satu target project berikutnya</h2><p class="muted" id="nextProjectTask">Memuat tugas berikutnya...</p><p class="muted">Jangan lompat-lompat. Selesaikan urutan project KOPI SENJA satu per satu.</p></div>
+<div class="card"><h2>Pengingat</h2><p class="muted">Aktifkan izin notifikasi. Pengingat otomatis 20.30 hanya bisa dijamin saat aplikasi terbuka; untuk pengingat saat aplikasi tertutup, impor jadwal ke Google Calendar.</p><div class="row"><button class="btn" id="enableNotif">Aktifkan notifikasi</button><span class="muted" id="notifStatus">Belum diaktifkan</span></div></div>
+</section>
+<section id="schedule">
+<div class="card"><h2>Jadwal mingguan</h2><div class="grid2" id="weekGrid"></div></div>
+<div class="card">
+<h2>Atur jam les Jepang</h2>
+<p class="muted">Gue belum punya jam pasti les lu. Isi sekali di sini supaya agenda Selasa dan Kamis bisa menampilkan jam yang benar.</p>
+<div class="time-fields">
+<div><label class="field">Mulai les</label><input id="jpStart" type="time"></div>
+<div><label class="field">Selesai les</label><input id="jpEnd" type="time"></div>
+</div>
+<button class="btn small" id="saveJapaneseTime" style="margin-top:10px">Simpan jam les</button>
+<p class="muted" id="jpTimeStatus">Jam les belum diatur.</p>
+</div>
+<div class="card"><h2>Ritme kerja mingguan</h2>
+<div class="barline"><span><b>Senin · 20.30–21.30</b><br><small class="muted">Coding KOPI SENJA: kerjakan fitur berikutnya</small></span><b>Build</b></div>
+<div class="barline"><span><b>Selasa · jam les</b><br><small class="muted">Les Jepang + review kosakata 15 menit setelah kelas</small></span><b>Japanese</b></div>
+<div class="barline"><span><b>Rabu · 20.30–21.30</b><br><small class="muted">Coding + update progress/portfolio</small></span><b>Build</b></div>
+<div class="barline"><span><b>Kamis · jam les</b><br><small class="muted">Les Jepang + review kosakata 15 menit setelah kelas</small></span><b>Japanese</b></div>
+<div class="barline"><span><b>Jumat · 20.30–21.30</b><br><small class="muted">Desain konten Instagram + caption</small></span><b>Design</b></div>
+<div class="barline"><span><b>Sabtu · 17.00–18.00</b><br><small class="muted">Polish portfolio + hubungi 1 calon klien</small></span><b>Portfolio</b></div>
+<div class="barline"><span><b>Minggu · 10.00–10.45</b><br><small class="muted">Publish konten + review mingguan; sisanya istirahat</small></span><b>Review</b></div>
+<p class="muted">Jam ini adalah blok kerja yang disarankan. Kalau ada lembur atau perjalanan, geser bloknya—jangan mengorbankan tidur.</p>
+</div>
+<div class="card"><h2>Google Calendar</h2><p class="muted">Unduh file kalender untuk memasukkan sesi freelance berulang setiap Senin, Rabu, Jumat, dan Sabtu pukul 20.30–21.30 WIB ke Google Calendar.</p><button class="btn" id="downloadIcs">Unduh jadwal .ics</button><p class="muted">Setelah diunduh, buka Google Calendar melalui browser → Settings → Import & export → Import → pilih file .ics. Kelas Jepang belum diberi jam karena jam kelasnya belum diketahui.</p></div>
+<div class="card"><h2>Backup & pindah perangkat</h2><p class="muted">Data tersimpan di browser masing-masing perangkat. Ekspor backup dari Android, lalu impor file yang sama di laptop (atau sebaliknya) untuk menyalin progres.</p><div class="row" style="flex-wrap:wrap"><button class="btn orange" id="exportBackup">Ekspor backup</button><label class="btn secondary" for="importBackup" style="cursor:pointer">Impor backup</label><input id="importBackup" type="file" accept="application/json,.json" style="display:none"></div><p class="muted" id="backupStatus" aria-live="polite">Backup tidak sama dengan sinkronisasi otomatis.</p></div>
+</section>
+<section id="tracker">
+<div class="card"><div class="row"><h2>30-Day Consistency</h2><span class="pill" id="trackerCount">0 hari</span></div><p class="muted">Tandai hari saat lu mengerjakan tugas. Targetnya konsisten, bukan sempurna.</p><div class="progress"><i id="trackerProgress"></i></div><div id="days"></div><button class="btn secondary small" id="resetTracker">Reset tracker</button></div>
+</section>
+<section id="project">
+<div class="card"><div class="row"><h2>KOPI SENJA</h2><span class="pill">Portfolio project 01</span></div><p class="muted">Responsive coffee shop landing page — HTML, CSS, JavaScript.</p><div class="progress"><i id="projectProgress"></i></div><strong id="projectCount">0/14 tugas</strong><div id="projectTasks"></div></div>
+<div class="card"><h3>Definition of Done</h3><p class="muted">Website harus responsive, semua tombol berfungsi, tidak ada layout pecah, dan sudah dipublikasikan sebelum ditawarkan ke klien.</p></div>
+</section>
+<section id="income">
+<div class="card"><h2>Income tracker</h2><div class="muted">Total pemasukan tercatat</div><div class="money" id="incomeBig">Rp0</div><div class="progress"><i id="incomeProgress"></i></div><div class="muted">Target bulanan Rp1.000.000</div></div>
+<div class="card"><h3>Tambah pemasukan</h3><label class="field">Nama proyek / klien</label><input id="incomeName" placeholder="Contoh: Landing page coffee shop"><label class="field">Nominal (Rp)</label><input id="incomeAmount" type="number" min="0" placeholder="500000"><label class="field">Tanggal</label><input id="incomeDate" type="date"><button class="btn" id="addIncome" style="margin-top:12px">Simpan pemasukan</button></div>
+<div class="card"><h3>Riwayat pemasukan</h3><div id="incomeList" class="muted">Belum ada pemasukan.</div></div>
+</section>
+<section id="brand">
+<div class="card"><h2>Personal branding checklist</h2><p class="muted">Bangun akun Instagram sebagai etalase jasa web development, bukan sekadar akun posting random.</p><div id="brandTasks"></div></div>
+<div class="card"><h3>Content plan mingguan</h3><div class="barline"><span>Portfolio showcase</span><b>1 post</b></div><div class="barline"><span>Coding process / behind the scenes</span><b>1 post</b></div><div class="barline"><span>Tips website / before-after</span><b>1 post</b></div><p class="muted">Mulai dari 2 posting per minggu bila 3 posting terasa membebani.</p></div>
+</section>
+
+<section id="instagram">
+<div class="card"><div class="row"><h2>Instagram from zero</h2><span class="pill">Launch plan 30 hari</span></div>
+<p class="muted">Bangun akun sebagai etalase jasa Frontend Developer & UI Designer. Fokus pada bukti kemampuan, bukan jumlah followers.</p>
+<div class="grid2"><div class="stat" style="background:#f4f1eb"><small>Target awal</small><strong style="color:#172d3a">8 post</strong></div><div class="stat" style="background:#f4f1eb"><small>Frekuensi</small><strong style="color:#172d3a">2x/minggu</strong></div></div>
+</div>
+<div class="card"><h3>Setup akun — kerjakan sekali di awal</h3><p class="muted">Jangan mulai posting sebelum profil jelas dan terlihat kredibel.</p><div id="igSetup"></div></div>
+<div class="card"><div class="row"><h3>Jadwal mingguan Instagram</h3><span class="pill">Rutin</span></div>
+<div class="barline"><span><b>Rabu · 19.30</b><br><small class="muted">Publish: edukasi / progress website</small></span><b>Post 1</b></div>
+<div class="barline"><span><b>Jumat · 20.30</b><br><small class="muted">Buat desain & caption untuk konten berikutnya</small></span><b>Creation</b></div>
+<div class="barline"><span><b>Sabtu · 17.00</b><br><small class="muted">Edit final, siapkan draft, dan jadwalkan post</small></span><b>Prepare</b></div>
+<div class="barline"><span><b>Minggu · 10.00</b><br><small class="muted">Publish: portfolio / before-after / personal journey</small></span><b>Post 2</b></div>
+<p class="muted">Jam ini adalah rekomendasi awal, bukan jam terbaik universal. Evaluasi setelah 3–4 minggu dari Insights akun lu. Kalau Minggu dipakai istirahat, jadwalkan posting lewat Meta Business Suite.</p>
+</div>
+<div class="card"><h3>30-day content calendar</h3><p class="muted">Selesaikan tugas pembuatan sebelum tanggal publish. Konten pertama memperkenalkan akun; konten berikutnya membangun kepercayaan.</p><div id="igCalendar"></div></div>
+<div class="card"><h3>Checklist kualitas konten</h3><div id="igQuality"></div></div>
+<div class="card"><h3>Contoh bio Instagram</h3><div style="background:#f6f3ec;padding:12px;border-radius:12px;font-size:13px;white-space:pre-line">Frontend Developer | UI Designer
+Building responsive websites for small businesses.
+HTML • CSS • JavaScript
+Portfolio & inquiries ↓</div><p class="muted">Gunakan email bisnis atau link portofolio saat sudah tersedia. Jangan cantumkan klaim klien atau pengalaman yang belum benar-benar ada.</p></div>
+</section>
+
+<footer>MY GROWTH • Agenda berubah otomatis mengikuti hari dan tanggal. Data tersimpan di perangkat ini; backup berkala disarankan.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const days=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const schedule={
+1:["Coding KOPI SENJA","Satu target: lanjutkan fitur website. Selesaikan satu bagian, bukan pindah-pindah tugas."],
+2:["Les Bahasa Jepang","Ikuti kelas. Setelah kelas, review 5–10 kosakata selama 15 menit."],
+3:["Coding + Portfolio","Lanjutkan website, lalu simpan screenshot progress untuk portfolio."],
+4:["Les Bahasa Jepang","Ikuti kelas. Setelah kelas, review catatan dan ucapkan 5 kalimat."],
+5:["Instagram Design","Buat satu konten untuk akun freelance: desain, caption, lalu simpan draft."],
+6:["Portfolio + Client Hunting","Rapikan website dan cari/hubungi satu calon klien UMKM."],
+0:["Publish + Weekly Review","Publish konten bila siap, evaluasi minggu ini, lalu istirahat."]
+};
+const agendaPlans={
+1:[
+{time:"20:30–20:40",start:1230,end:1240,title:"Buka project & pilih 1 target",detail:"Lihat checklist KOPI SENJA. Pilih satu tugas paling kecil yang bisa selesai malam ini."},
+{time:"20:40–21:20",start:1240,end:1280,title:"Coding KOPI SENJA",detail:"Kerjakan satu bagian saja: HTML, CSS, responsive, atau JavaScript."},
+{time:"21:20–21:30",start:1280,end:1290,title:"Simpan progres",detail:"Centang checklist project dan tulis apa yang perlu dilanjutkan besok."}
+],
+2:[
+{time:"Jam les",start:null,end:null,title:"Ikuti kelas Bahasa Jepang",detail:"Fokus ikut kelas. Jangan menambah target freelance di hari ini."},
+{time:"Setelah les · 15 menit",start:null,end:null,title:"Review kosakata",detail:"Tulis 5–10 kosakata baru dan buat 3 kalimat sederhana."}
+],
+3:[
+{time:"20:30–20:40",start:1230,end:1240,title:"Tentukan target coding",detail:"Buka tugas project berikutnya. Jangan mulai dari redesign kalau fitur inti belum selesai."},
+{time:"20:40–21:15",start:1240,end:1275,title:"Bangun website",detail:"Fokus menyelesaikan satu komponen atau memperbaiki satu bug."},
+{time:"21:15–21:30",start:1275,end:1290,title:"Dokumentasi portfolio",detail:"Ambil screenshot dan catat progress yang bisa ditunjukkan ke calon klien."}
+],
+4:[
+{time:"Jam les",start:null,end:null,title:"Ikuti kelas Bahasa Jepang",detail:"Fokus ikut kelas. Tidak ada target freelance hari ini."},
+{time:"Setelah les · 15 menit",start:null,end:null,title:"Review pelajaran",detail:"Baca ulang catatan dan praktikkan 5 kalimat dari materi kelas."}
+],
+5:[
+{time:"20:30–20:40",start:1230,end:1240,title:"Pilih satu topik konten",detail:"Pilih satu: tips website UMKM, proses coding, atau showcase project."},
+{time:"20:40–21:10",start:1240,end:1270,title:"Desain konten Instagram",detail:"Buat satu carousel atau single post dengan satu pesan utama."},
+{time:"21:10–21:30",start:1270,end:1290,title:"Caption & simpan draft",detail:"Tulis caption singkat, CTA, cek typo, lalu simpan draft."}
+],
+6:[
+{time:"17:00–17:10",start:1020,end:1030,title:"Tentukan target portfolio",detail:"Pilih satu perbaikan yang paling berdampak pada website."},
+{time:"17:10–17:40",start:1030,end:1060,title:"Polish website",detail:"Cek tampilan HP, tombol, teks, dan kecepatan. Perbaiki satu masalah."},
+{time:"17:40–18:00",start:1060,end:1080,title:"Cari satu calon klien",detail:"Temukan satu UMKM yang websitenya belum ada/kurang baik. Catat nama dan kontak publiknya."}
+],
+0:[
+{time:"10:00–10:20",start:600,end:620,title:"Publish atau jadwalkan konten",detail:"Publish jika konten sudah layak. Kalau belum, jadwalkan—jangan memaksakan konten asal jadi."},
+{time:"10:20–10:45",start:620,end:645,title:"Review mingguan",detail:"Catat apa yang selesai, hambatan, dan tiga prioritas minggu depan."},
+{time:"Setelah 10:45",start:null,end:null,title:"Istirahat",detail:"Minggu bukan hari untuk mengejar semua pekerjaan yang tertunda."}
+]
+};
+const project=["Tentukan brand dan konsep KOPI SENJA","Buat wireframe di Figma","Siapkan aset visual","Buat struktur HTML","Styling navbar dan hero","Styling about dan menu","Styling gallery dan footer","Responsive design","JavaScript interaktif","Integrasi tombol WhatsApp","Animation dan polishing","Testing website","Deploy ke GitHub Pages","Dokumentasi portofolio"];
+const branding=["Tentukan username Instagram profesional","Buat foto profil dan identitas visual","Tulis bio sebagai Frontend Developer","Siapkan highlight: Portfolio, Services, About","Posting project Coffee Shop","Posting proses pembuatan website","Posting tips website untuk UMKM","Cantumkan cara menghubungi / email bisnis"];
+const igSetup=["Tentukan username singkat dan mudah diingat","Pilih foto profil: headshot profesional atau logo personal","Tulis bio yang menjelaskan jasa dan target klien","Buat email bisnis atau link kontak","Siapkan highlight: Portfolio, Services, About","Siapkan 3 template desain feed yang konsisten","Tulis 3 layanan yang benar-benar bisa dikerjakan","Pasang link GitHub dan demo website setelah siap"];
+const igCalendar=[
+{date:"Hari 1 · Senin",task:"Tentukan nama akun, username, dan positioning",type:"Setup"},
+{date:"Hari 2 · Selasa",task:"Buat foto profil, bio, dan link kontak",type:"Setup"},
+{date:"Hari 3 · Rabu",task:"POST 1 — Perkenalan: siapa lu dan website seperti apa yang lu buat",type:"Publish"},
+{date:"Hari 4 · Kamis",task:"Buat template feed dan highlight cover",type:"Design"},
+{date:"Hari 5 · Jumat",task:"DESIGN POST 2 — 3 alasan UMKM butuh website",type:"Design"},
+{date:"Hari 6 · Sabtu",task:"Siapkan caption dan jadwalkan post 2",type:"Prepare"},
+{date:"Hari 7 · Minggu",task:"POST 2 — Edukasi: 3 alasan UMKM butuh website",type:"Publish"},
+{date:"Hari 8 · Senin",task:"Ambil screenshot progress Coffee Shop Website",type:"Portfolio"},
+{date:"Hari 9 · Selasa",task:"Tulis caption proses pembuatan website",type:"Prepare"},
+{date:"Hari 10 · Rabu",task:"POST 3 — Behind the scenes: proses bikin hero section",type:"Publish"},
+{date:"Hari 11 · Kamis",task:"Buat desain carousel before-after",type:"Design"},
+{date:"Hari 12 · Jumat",task:"DESIGN POST 4 — Before & after tampilan website",type:"Design"},
+{date:"Hari 13 · Sabtu",task:"Finalisasi carousel dan jadwalkan",type:"Prepare"},
+{date:"Hari 14 · Minggu",task:"POST 4 — Before & after website",type:"Publish"},
+{date:"Hari 15 · Senin",task:"Catat pertanyaan umum calon klien",type:"Research"},
+{date:"Hari 16 · Selasa",task:"Siapkan contoh tips responsive design",type:"Prepare"},
+{date:"Hari 17 · Rabu",task:"POST 5 — 3 kesalahan website di tampilan HP",type:"Publish"},
+{date:"Hari 18 · Kamis",task:"Buat mockup project Coffee Shop untuk feed",type:"Design"},
+{date:"Hari 19 · Jumat",task:"DESIGN POST 6 — Showcase Coffee Shop Website",type:"Design"},
+{date:"Hari 20 · Sabtu",task:"Tulis studi kasus singkat dan jadwalkan post",type:"Prepare"},
+{date:"Hari 21 · Minggu",task:"POST 6 — Portfolio showcase KOPI SENJA",type:"Publish"},
+{date:"Hari 22 · Senin",task:"Review Insights: reach, saves, profile visits",type:"Review"},
+{date:"Hari 23 · Selasa",task:"Siapkan konten FAQ jasa website",type:"Prepare"},
+{date:"Hari 24 · Rabu",task:"POST 7 — FAQ: biaya dan proses pembuatan website",type:"Publish"},
+{date:"Hari 25 · Kamis",task:"Buat desain open project / jasa yang ditawarkan",type:"Design"},
+{date:"Hari 26 · Jumat",task:"DESIGN POST 8 — Layanan dan cara menghubungi",type:"Design"},
+{date:"Hari 27 · Sabtu",task:"Periksa detail layanan, batas revisi, dan CTA",type:"Prepare"},
+{date:"Hari 28 · Minggu",task:"POST 8 — Open for small website projects",type:"Publish"},
+{date:"Hari 29 · Senin",task:"Evaluasi konten terbaik dan pertanyaan masuk",type:"Review"},
+{date:"Hari 30 · Selasa",task:"Tentukan tema dan jadwal konten bulan berikutnya",type:"Plan"}
+];
+const igQuality=["Satu konten hanya punya satu pesan utama","Judul mudah dibaca di layar HP","Gunakan warna dan font yang konsisten","Screenshot berasal dari project sendiri atau aset berlisensi","Caption menjelaskan manfaat, bukan cuma fitur","Ada CTA yang wajar: lihat portfolio atau DM","Periksa ejaan, link, dan tampilan sebelum publish"];
+let tracker=load("mg_tracker",{}), pDone=load("mg_project",{}), bDone=load("mg_brand",{}), incomes=load("mg_income",[]);
+let agendaDone=load("mg_agenda",{});
+const fmt=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+function renderAgenda(now=new Date()){
+ const dow=now.getDay(), plans=agendaPlans[dow]||[], key=dateKey(now), done=agendaDone[key]||{};
+ const minutes=now.getHours()*60+now.getMinutes();
+ const jpStart=load("mg_jp_start",""), jpEnd=load("mg_jp_end","");
+ let htmlOut="", next=null, complete=0;
+ plans.forEach((p,i)=>{
+   const checked=!!done[i]; if(checked) complete++;
+   let status="Belum waktunya", current=false;
+   if(checked) status="Selesai";
+   else if(p.start!==null && minutes>=p.start && minutes<p.end){status="Waktunya sekarang";current=true}
+   else if(p.start!==null && minutes>=p.end) status="Lewat jadwal";
+   else if(p.start!==null && minutes<p.start && !next) next=p;
+   else if(p.start===null && !next) next=p;
+   let time=p.time;
+   if(dow===2||dow===4){
+     if(i===0 && jpStart && jpEnd) time=jpStart+"–"+jpEnd;
+     if(i===1 && jpEnd) time="Setelah "+jpEnd;
+   }
+   htmlOut+=`<div class="agenda-item ${current?"current":""} ${checked?"completed":""}">
+     <div class="agenda-time">${time}</div>
+     <div class="agenda-content"><div style="display:flex;gap:8px;align-items:flex-start">
+       <input type="checkbox" data-agenda="${i}" aria-label="Tandai ${p.title}" ${checked?"checked":""}>
+       <div><b>${p.title}</b><small>${p.detail}</small><span class="agenda-status">${status}</span></div>
+     </div></div></div>`;
+ });
+ $("#todayAgenda").innerHTML=htmlOut;
+ $("#todayTask").textContent=schedule[dow][0];
+ $("#todayDesc").textContent=schedule[dow][1];
+ $("#todayType").textContent=days[dow];
+ const remaining=plans.length-complete;
+ if(remaining===0) $("#nextAction").innerHTML="<strong>Agenda hari ini selesai</strong><span class='muted'>Catat progres dan berhenti tepat waktu. Konsisten bukan berarti harus lembur.</span>";
+ else if(next) $("#nextAction").innerHTML=`<strong>Langkah berikutnya · ${next.time}</strong><span class="muted">${next.title} — ${next.detail}</span>`;
+ else $("#nextAction").innerHTML=`<strong>${complete}/${plans.length} selesai</strong><span class="muted">Lanjutkan agenda berikutnya sesuai urutan.</span>`;
+ $("#todayDesc").textContent += ` · ${complete}/${plans.length} langkah selesai`;
+}
+
+function render(){
+ const now=new Date(), dow=now.getDay(), item=schedule[dow], todayKey=dateKey(now);
+ $("#today").textContent=now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("#todayType").textContent=item[0];$("#todayTask").textContent=item[0];$("#todayDesc").textContent=item[1];
+ renderAgenda(now);
+ const total=Object.values(tracker).filter(Boolean).length;$("#streakCount").textContent=total+"/30";$("#overallProgress").style.width=Math.min(total/30*100,100)+"%";
+ const weekTimes={1:"20.30–21.30",2:"Jam les + review 15m",3:"20.30–21.30",4:"Jam les + review 15m",5:"20.30–21.30",6:"17.00–18.00",0:"10.00–10.45"};
+ $("#weekGrid").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="day ${d===2||d===4?"rest":""}"><b>${days[d]}</b><small><strong>${weekTimes[d]}</strong><br>${schedule[d][0]}</small></div>`).join("");
+ $("#days").innerHTML=Array.from({length:30},(_,i)=>`<div class="task ${tracker[i]?"done":""}"><input type="checkbox" data-day="${i}" id="day${i}" ${tracker[i]?"checked":""}><label for="day${i}">Hari ${i+1}<br><span class="muted">${["Bangun kebiasaan","Kerjakan project","Cari peluang klien"][i%3]}</span></label></div>`).join("");
+ $("#trackerCount").textContent=total+" hari";$("#trackerProgress").style.width=Math.min(total/30*100,100)+"%";
+ $("#projectTasks").innerHTML=project.map((x,i)=>`<div class="task ${pDone[i]?"done":""}"><input type="checkbox" data-project="${i}" id="p${i}" ${pDone[i]?"checked":""}><label for="p${i}">Hari ${i+1}: ${x}</label></div>`).join("");
+ const pc=Object.values(pDone).filter(Boolean).length;$("#projectCount").textContent=pc+"/14 tugas";$("#projectProgress").style.width=pc/14*100+"%";
+ const nextProject=project.findIndex((x,i)=>!pDone[i]);$("#nextProjectTask").textContent=nextProject<0?"Semua tahap project selesai. Siapkan dokumentasi dan minta feedback.":`Tahap ${nextProject+1}/14: ${project[nextProject]}`;
+ $("#brandTasks").innerHTML=branding.map((x,i)=>`<div class="task ${bDone[i]?"done":""}"><input type="checkbox" data-brand="${i}" id="b${i}" ${bDone[i]?"checked":""}><label for="b${i}">${x}</label></div>`).join("");
+ $("#igSetup").innerHTML=igSetup.map((x,i)=>`<div class="task ${load("mg_igsetup",{})[i]?"done":""}"><input type="checkbox" data-igsetup="${i}" id="igs${i}" ${load("mg_igsetup",{})[i]?"checked":""}><label for="igs${i}">${x}</label></div>`).join("");
+ const igCal=load("mg_igcalendar",{});
+ $("#igCalendar").innerHTML=igCalendar.map((x,i)=>`<div class="task ${igCal[i]?"done":""}"><input type="checkbox" data-igcal="${i}" id="igc${i}" ${igCal[i]?"checked":""}><label for="igc${i}"><b>${x.date} · ${x.type}</b><br>${x.task}</label></div>`).join("");
+ const igQ=load("mg_igquality",{});
+ $("#igQuality").innerHTML=igQuality.map((x,i)=>`<div class="task ${igQ[i]?"done":""}"><input type="checkbox" data-igquality="${i}" id="igq${i}" ${igQ[i]?"checked":""}><label for="igq${i}">${x}</label></div>`).join("");
+ const sum=incomes.reduce((a,x)=>a+Number(x.amount),0);$("#totalIncome").textContent=fmt(sum);$("#incomeBig").textContent=fmt(sum);$("#incomeProgress").style.width=Math.min(sum/1000000*100,100)+"%";
+ $("#incomeList").innerHTML=incomes.length?incomes.slice().reverse().map(x=>`<div class="barline"><span>${escapeHtml(x.name)}<br><small class="muted">${x.date}</small></span><b>${fmt(x.amount)}</b></div>`).join(""):"Belum ada pemasukan.";
+ $("#incomeDate").value ||= todayKey;
+ $("#jpStart").value=load("mg_jp_start","");
+ $("#jpEnd").value=load("mg_jp_end","");
+ const js=load("mg_jp_start",""), je=load("mg_jp_end","");
+ $("#jpTimeStatus").textContent=(js&&je)?"Jam les tersimpan: "+js+"–"+je:"Jam les belum diatur. Isi agar agenda lebih presisi.";
+ $("#notifStatus").textContent=("Notification" in window && Notification.permission==="granted")?"Izin aktif":("Notification" in window && Notification.permission==="denied")?"Izin ditolak":"Belum diaktifkan";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.addEventListener("change",e=>{
+ if(e.target.dataset.agenda!==undefined){const k=dateKey(new Date());agendaDone[k]=agendaDone[k]||{};agendaDone[k][e.target.dataset.agenda]=e.target.checked;save("mg_agenda",agendaDone);renderAgenda();}
+ if(e.target.dataset.day!==undefined){tracker[e.target.dataset.day]=e.target.checked;save("mg_tracker",tracker);render()}
+ if(e.target.dataset.project!==undefined){pDone[e.target.dataset.project]=e.target.checked;save("mg_project",pDone);render()}
+ if(e.target.dataset.brand!==undefined){bDone[e.target.dataset.brand]=e.target.checked;save("mg_brand",bDone);render()}
+ if(e.target.dataset.igsetup!==undefined){const v=load("mg_igsetup",{});v[e.target.dataset.igsetup]=e.target.checked;save("mg_igsetup",v);render()}
+ if(e.target.dataset.igcal!==undefined){const v=load("mg_igcalendar",{});v[e.target.dataset.igcal]=e.target.checked;save("mg_igcalendar",v);render()}
+ if(e.target.dataset.igquality!==undefined){const v=load("mg_igquality",{});v[e.target.dataset.igquality]=e.target.checked;save("mg_igquality",v);render()}
+});
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+$("#saveJapaneseTime").onclick=()=>{
+ const s=$("#jpStart").value,e=$("#jpEnd").value;
+ if((s&&!e)||(!s&&e)){alert("Isi jam mulai dan jam selesai, atau kosongkan keduanya.");return}
+ if(s&&e&&e<=s){alert("Jam selesai harus setelah jam mulai.");return}
+ save("mg_jp_start",s);save("mg_jp_end",e);renderAgenda();render();
+};
+$("#addIncome").onclick=()=>{const name=$("#incomeName").value.trim(),amount=Number($("#incomeAmount").value),date=$("#incomeDate").value;if(!name||amount<=0||!date){alert("Isi nama proyek, nominal, dan tanggal dengan benar.");return}incomes.push({name,amount,date});save("mg_income",incomes);$("#incomeName").value="";$("#incomeAmount").value="";render()};
+$("#resetTracker").onclick=()=>{if(confirm("Reset semua catatan tracker 30 hari?")){tracker={};save("mg_tracker",tracker);render()}};
+$("#enableNotif").onclick=async()=>{if(!("Notification"in window)){alert("Browser ini tidak mendukung notifikasi.");return}const p=await Notification.requestPermission();render();if(p==="granted")new Notification("MY GROWTH",{body:"Notifikasi aktif. Jadwalkan reminder rutin melalui Google Calendar."})};
+const BACKUP_KEYS=["mg_tracker","mg_project","mg_brand","mg_income","mg_igsetup","mg_igcalendar","mg_igquality","mg_agenda","mg_jp_start","mg_jp_end"];
+$("#exportBackup").onclick=()=>{const payload={app:"MY GROWTH",version:1,exportedAt:new Date().toISOString(),data:{}};BACKUP_KEYS.forEach(k=>payload.data[k]=load(k,null));const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="my-growth-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);$("#backupStatus").textContent="Backup berhasil dibuat. Simpan file ini di tempat aman."};
+$("#importBackup").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const payload=JSON.parse(await file.text());if(payload.app!=="MY GROWTH"||!payload.data)throw new Error("File bukan backup MY GROWTH yang valid.");if(!confirm("Impor backup akan mengganti data MY GROWTH di perangkat ini. Lanjutkan?"))return;BACKUP_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(payload.data,k))save(k,payload.data[k])});tracker=load("mg_tracker",{});pDone=load("mg_project",{});bDone=load("mg_brand",{});incomes=load("mg_income",[]);render();$("#backupStatus").textContent="Backup berhasil diimpor."}catch(err){alert(err.message||"Gagal membaca file backup.")}finally{e.target.value=""}};
+let timerId=null,remaining=3600;
+$("#startSession").onclick=()=>{if(timerId){clearInterval(timerId);timerId=null}remaining=3600;const tick=()=>{const m=Math.floor(remaining/60),s=remaining%60;$("#timer").textContent=`Sesi fokus: ${m}:${String(s).padStart(2,"0")}`;if(remaining<=0){clearInterval(timerId);timerId=null;$("#timer").textContent="Sesi selesai. Catat progres lu.";if("Notification"in window&&Notification.permission==="granted")new Notification("MY GROWTH",{body:"Sesi fokus 60 menit selesai. Catat progres hari ini."})}remaining--};tick();timerId=setInterval(tick,1000)};
+$("#downloadIcs").onclick=()=>{
+ const event=(uid,dtstart,dtend,rrule,summary,description)=>[
+ "BEGIN:VEVENT",`UID:${uid}@my-growth.local`,`DTSTART;TZID=Asia/Jakarta:${dtstart}`,`DTEND;TZID=Asia/Jakarta:${dtend}`,`RRULE:${rrule}`,`SUMMARY:${summary}`,`DESCRIPTION:${description}`,
+ "BEGIN:VALARM","TRIGGER:-PT10M","ACTION:DISPLAY",`DESCRIPTION:${summary} mulai 10 menit lagi`,"END:VALARM","END:VEVENT"
+ ].join("\r\n");
+ const events=[
+ event("mg-weekday-focus","20261104T203000","20261104T213000","FREQ=WEEKLY;BYDAY=MO,WE,FR","MY GROWTH — Coding / Instagram Design","Kerjakan satu tugas coding atau desain konten sesuai agenda harian."),
+ event("mg-saturday-portfolio","20261107T170000","20261107T180000","FREQ=WEEKLY;BYDAY=SA","MY GROWTH — Portfolio & Client Hunting","Polish portfolio dan cari satu calon klien UMKM."),
+ event("mg-sunday-review","20261108T100000","20261108T104500","FREQ=WEEKLY;BYDAY=SU","MY GROWTH — Publish & Weekly Review","Publish atau jadwalkan konten, review progres, lalu istirahat.")
+ ];
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MY GROWTH//Weekly Plan//ID","CALSCALE:GREGORIAN","BEGIN:VTIMEZONE","TZID:Asia/Jakarta","BEGIN:STANDARD","TZOFFSETFROM:+0700","TZOFFSETTO:+0700","TZNAME:WIB","END:STANDARD","END:VTIMEZONE",...events,"END:VCALENDAR"].join("\r\n");
+ const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="my-growth-weekly-plan.ics";a.click();URL.revokeObjectURL(url)
+}
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+// 20:30 reminder when the PWA is open and notification permission is granted.
+// For reliable reminders while the app is closed, import the included .ics into Google Calendar.
+function checkEveningReminder(){
+ const n=new Date(), key="mg_reminder_"+dateKey(n), d=n.getDay(), hm=n.getHours()*60+n.getMinutes();
+ const due=(d===1||d===3||d===5)&&hm===1230 || d===6&&hm===1020 || d===0&&hm===600;
+ if(due && !localStorage.getItem(key) && "Notification"in window && Notification.permission==="granted"){
+   const title=d===6?"Portfolio & Client Hunting":d===0?"Publish & Weekly Review":d===5?"Instagram Design":"Coding KOPI SENJA";
+   new Notification("MY GROWTH — "+title,{body:"Buka agenda hari ini dan mulai dari langkah pertama."});
+   localStorage.setItem(key,"1");
+ }
+}
+checkEveningReminder();setInterval(checkEveningReminder,30000);
+render();setInterval(()=>renderAgenda(new Date()),60000);
+</script>
+</body></html>
