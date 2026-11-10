@@ -43,6 +43,7 @@ footer{text-align:center;color:#849099;font-size:11px;padding:25px 0}
 .agenda-next{background:#fff4e7;border:1px solid #f8dfc1;border-radius:12px;padding:12px;margin-top:10px}
 .agenda-next strong{display:block;color:#75430f}
 .time-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.recovery-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f1ef}.recovery-item:last-child{border:0}.recovery-item input{width:18px;height:18px;margin-top:3px;accent-color:var(--green)}.recovery-meta{display:block;color:var(--muted);font-size:11px;margin-top:3px}.history-row{padding:10px 0;border-bottom:1px solid #f0f1ef}.history-row:last-child{border:0}.status-done{color:var(--green);font-weight:800}.status-missed{color:var(--red);font-weight:800}
 @media(max-width:420px){.agenda-item{grid-template-columns:68px 1fr;padding:10px}.agenda-time{font-size:11px}}
 
 </style>
@@ -53,14 +54,14 @@ footer{text-align:center;color:#849099;font-size:11px;padding:25px 0}
 <div class="stats"><div class="stat"><small>Freelance income</small><strong id="totalIncome">Rp0</strong></div><div class="stat"><small>Target bulanan</small><strong>Rp1.000.000</strong></div></div></div></header>
 <div class="wrap">
 <nav id="nav">
-<button class="active" data-tab="home">Home</button><button data-tab="schedule">Jadwal</button><button data-tab="tracker">30 Hari</button><button data-tab="project">Coffee Shop</button><button data-tab="income">Income</button><button data-tab="brand">Branding</button><button data-tab="instagram">Instagram</button>
+<button class="active" data-tab="home">Home</button><button data-tab="schedule">Jadwal</button><button data-tab="tracker">30 Hari</button><button data-tab="project">Coffee Shop</button><button data-tab="income">Income</button><button data-tab="brand">Branding</button><button data-tab="instagram">Instagram</button><button data-tab="history">History</button>
 </nav>
 <section id="home" class="active">
 <div class="card">
 <div class="agenda-head"><h2>Agenda hari ini</h2><span class="pill" id="todayType">—</span></div>
 <h3 id="todayTask">Memuat agenda...</h3><p class="muted" id="todayDesc"></p>
 <div class="agenda-next" id="nextAction"><strong>Langkah berikutnya</strong><span class="muted">Menyiapkan agenda...</span></div>
-<div class="agenda-list" id="todayAgenda"></div>
+<div class="agenda-list" id="todayAgenda"></div><div class="agenda-next" style="margin-top:14px"><strong>Pending Tasks · Recovery</strong><span class="muted">Tugas terlewat akan dibawa ke sesi berikutnya. Centang setelah benar-benar dikerjakan.</span><div id="pendingTasks" style="margin-top:8px"></div></div>
 <div class="row" style="margin-top:12px"><span class="muted">Timer fokus 60 menit</span><button class="btn small" id="startSession">Mulai timer</button></div>
 <p class="muted" id="timer">Timer belum dimulai.</p>
 </div>
@@ -130,6 +131,7 @@ Building responsive websites for small businesses.
 HTML • CSS • JavaScript
 Portfolio & inquiries ↓</div><p class="muted">Gunakan email bisnis atau link portofolio saat sudah tersedia. Jangan cantumkan klaim klien atau pengalaman yang belum benar-benar ada.</p></div>
 </section>
+<section id="history"><div class="card"><h2>Activity History</h2><p class="muted">Riwayat tugas selesai dan terlewat. Catatan lama tidak akan diubah saat tugas recovery diselesaikan.</p><div id="historyList"></div></div></section>
 
 <footer>MY GROWTH • Agenda berubah otomatis mengikuti hari dan tanggal. Data tersimpan di perangkat ini; backup berkala disarankan.</footer>
 </div>
@@ -220,8 +222,47 @@ const igCalendar=[
 const igQuality=["Satu konten hanya punya satu pesan utama","Judul mudah dibaca di layar HP","Gunakan warna dan font yang konsisten","Screenshot berasal dari project sendiri atau aset berlisensi","Caption menjelaskan manfaat, bukan cuma fitur","Ada CTA yang wajar: lihat portfolio atau DM","Periksa ejaan, link, dan tampilan sebelum publish"];
 let tracker=load("mg_tracker",{}), pDone=load("mg_project",{}), bDone=load("mg_brand",{}), incomes=load("mg_income",[]);
 let agendaDone=load("mg_agenda",{});
+let pendingTasks=load("mg_pending",[]), activityHistory=load("mg_history",[]);
 const fmt=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+
+function localDateFromKey(key){
+ const [y,m,d]=key.split("-").map(Number);
+ return new Date(y,m-1,d,12,0,0,0);
+}
+function scanMissedTasks(now=new Date()){
+ const today=dateKey(now);
+ const initialScanBase=new Date(now); initialScanBase.setDate(initialScanBase.getDate()-2);
+ let last=load("mg_recovery_last_scan",dateKey(initialScanBase));
+ let cursor=localDateFromKey(last);
+ cursor.setDate(cursor.getDate()+1);
+ const end=localDateFromKey(today);
+ while(cursor<end){
+  const key=dateKey(cursor), dow=cursor.getDay(), plans=agendaPlans[dow]||[], done=agendaDone[key]||{};
+  plans.forEach((p,i)=>{
+   if(!done[i] && !pendingTasks.some(t=>t.id===key+"-"+i)){
+    const task={id:key+"-"+i,title:p.title,detail:p.detail,time:p.time,originalDate:key,originalDay:days[dow],createdAt:new Date().toISOString()};
+    pendingTasks.push(task);
+    activityHistory.unshift({type:"missed",title:p.title,originalDate:key,recordedAt:new Date().toISOString()});
+   }
+  });
+  cursor.setDate(cursor.getDate()+1);
+ }
+ save("mg_pending",pendingTasks);
+ save("mg_history",activityHistory);
+ save("mg_recovery_last_scan",today);
+}
+function renderRecovery(){
+ const el=$("#pendingTasks"); if(!el)return;
+ if(!pendingTasks.length){el.innerHTML='<p class="muted">Tidak ada tugas pending. Agenda lu bersih.</p>';return}
+ el.innerHTML=pendingTasks.map(t=>`<div class="recovery-item"><input type="checkbox" data-pending="${escapeHtml(t.id)}" aria-label="Tandai selesai ${escapeHtml(t.title)}"><div><b>${escapeHtml(t.title)}</b><span class="recovery-meta">Asal: ${escapeHtml(t.originalDay)} · ${escapeHtml(t.originalDate)} · ${escapeHtml(t.time)}</span><small>${escapeHtml(t.detail)}</small></div></div>`).join("");
+}
+function renderHistory(){
+ const el=$("#historyList"); if(!el)return;
+ if(!activityHistory.length){el.innerHTML='<p class="muted">Belum ada riwayat. Tugas yang selesai atau terlewat akan muncul di sini.</p>';return}
+ el.innerHTML=activityHistory.slice(0,100).map(h=>`<div class="history-row"><b>${escapeHtml(h.title)}</b><div class="muted">${h.type==="done"?`Selesai: ${escapeHtml(h.completedDate)} · Jadwal asal: ${escapeHtml(h.originalDate)}`:`Terlewat: ${escapeHtml(h.originalDate)} · Menunggu recovery`}</div><small class="${h.type==="done"?"status-done":"status-missed"}">${h.type==="done"?"SELESAI":"TERLEWAT"}</small></div>`).join("");
+}
 
 function renderAgenda(now=new Date()){
  const dow=now.getDay(), plans=agendaPlans[dow]||[], key=dateKey(now), done=agendaDone[key]||{};
@@ -249,6 +290,7 @@ function renderAgenda(now=new Date()){
      </div></div></div>`;
  });
  $("#todayAgenda").innerHTML=htmlOut;
+  renderRecovery(); renderHistory();
  $("#todayTask").textContent=schedule[dow][0];
  $("#todayDesc").textContent=schedule[dow][1];
  $("#todayType").textContent=days[dow];
@@ -289,7 +331,16 @@ function render(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.addEventListener("change",e=>{
- if(e.target.dataset.agenda!==undefined){const k=dateKey(new Date());agendaDone[k]=agendaDone[k]||{};agendaDone[k][e.target.dataset.agenda]=e.target.checked;save("mg_agenda",agendaDone);renderAgenda();}
+ if(e.target.dataset.agenda!==undefined){
+  const k=dateKey(new Date()), idx=Number(e.target.dataset.agenda), was=!!(agendaDone[k]||{})[idx];
+  agendaDone[k]=agendaDone[k]||{};agendaDone[k][idx]=e.target.checked;save("mg_agenda",agendaDone);
+  if(e.target.checked&&!was){const p=(agendaPlans[new Date().getDay()]||[])[idx];if(p){activityHistory.unshift({type:"done",title:p.title,originalDate:k,completedDate:k,recordedAt:new Date().toISOString()});save("mg_history",activityHistory)}}
+  renderAgenda();
+ }
+ if(e.target.dataset.pending!==undefined){
+  const id=e.target.dataset.pending, idx=pendingTasks.findIndex(t=>t.id===id);
+  if(idx>=0){const task=pendingTasks.splice(idx,1)[0];activityHistory.unshift({type:"done",title:task.title,originalDate:task.originalDate,completedDate:dateKey(new Date()),recordedAt:new Date().toISOString()});save("mg_pending",pendingTasks);save("mg_history",activityHistory);renderAgenda();renderHistory()}
+ }
  if(e.target.dataset.day!==undefined){tracker[e.target.dataset.day]=e.target.checked;save("mg_tracker",tracker);render()}
  if(e.target.dataset.project!==undefined){pDone[e.target.dataset.project]=e.target.checked;save("mg_project",pDone);render()}
  if(e.target.dataset.brand!==undefined){bDone[e.target.dataset.brand]=e.target.checked;save("mg_brand",bDone);render()}
@@ -307,7 +358,7 @@ $("#saveJapaneseTime").onclick=()=>{
 $("#addIncome").onclick=()=>{const name=$("#incomeName").value.trim(),amount=Number($("#incomeAmount").value),date=$("#incomeDate").value;if(!name||amount<=0||!date){alert("Isi nama proyek, nominal, dan tanggal dengan benar.");return}incomes.push({name,amount,date});save("mg_income",incomes);$("#incomeName").value="";$("#incomeAmount").value="";render()};
 $("#resetTracker").onclick=()=>{if(confirm("Reset semua catatan tracker 30 hari?")){tracker={};save("mg_tracker",tracker);render()}};
 $("#enableNotif").onclick=async()=>{if(!("Notification"in window)){alert("Browser ini tidak mendukung notifikasi.");return}const p=await Notification.requestPermission();render();if(p==="granted")new Notification("MY GROWTH",{body:"Notifikasi aktif. Jadwalkan reminder rutin melalui Google Calendar."})};
-const BACKUP_KEYS=["mg_tracker","mg_project","mg_brand","mg_income","mg_igsetup","mg_igcalendar","mg_igquality","mg_agenda","mg_jp_start","mg_jp_end"];
+const BACKUP_KEYS=["mg_tracker","mg_project","mg_brand","mg_income","mg_igsetup","mg_igcalendar","mg_igquality","mg_agenda","mg_pending","mg_history","mg_recovery_last_scan","mg_jp_start","mg_jp_end"];
 $("#exportBackup").onclick=()=>{const payload={app:"MY GROWTH",version:1,exportedAt:new Date().toISOString(),data:{}};BACKUP_KEYS.forEach(k=>payload.data[k]=load(k,null));const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="my-growth-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);$("#backupStatus").textContent="Backup berhasil dibuat. Simpan file ini di tempat aman."};
 $("#importBackup").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const payload=JSON.parse(await file.text());if(payload.app!=="MY GROWTH"||!payload.data)throw new Error("File bukan backup MY GROWTH yang valid.");if(!confirm("Impor backup akan mengganti data MY GROWTH di perangkat ini. Lanjutkan?"))return;BACKUP_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(payload.data,k))save(k,payload.data[k])});tracker=load("mg_tracker",{});pDone=load("mg_project",{});bDone=load("mg_brand",{});incomes=load("mg_income",[]);render();$("#backupStatus").textContent="Backup berhasil diimpor."}catch(err){alert(err.message||"Gagal membaca file backup.")}finally{e.target.value=""}};
 let timerId=null,remaining=3600;
@@ -338,6 +389,7 @@ function checkEveningReminder(){
  }
 }
 checkEveningReminder();setInterval(checkEveningReminder,30000);
+scanMissedTasks();
 render();setInterval(()=>renderAgenda(new Date()),60000);
 </script>
 </body></html>
