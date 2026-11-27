@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#172d3a">
+<meta name="theme-color" content="#29364d">
 <meta name="description" content="MY GROWTH — agenda harian otomatis untuk freelance, project, Japanese, income, dan personal branding.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -12,7 +12,7 @@
 :root{--navy:#0b2438;--navy2:#123c55;--orange:#F89530;--cream:#f4f6f8;--ink:#172633;--muted:#71808a;--line:#e3e9ed;--green:#18845b;--red:#b94b4b;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif; padding-bottom:24px}
 header{background:linear-gradient(135deg,#0b2438 0%,#123c55 100%);color:white;padding:22px 18px 20px;border-radius:0 0 25px 25px;box-shadow:0 12px 28px #0b24381c}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:2px;color:#b9cbd3;font-weight:700}.logo{font-size:25px;font-weight:850;letter-spacing:.5px}.date{font-size:12px;color:#c7d4da}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:2px;color:#b9cbd3;font-weight:700}.logo{font-size:25px;font-weight:850;letter-spacing:.5px}.date{font-size:12px;color:#c7d4da}.lang-switch{display:flex;align-items:center;gap:5px;margin-top:9px}.lang-switch button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer}.lang-switch button.active{background:#f0cbd0;color:#29364d;border-color:#f0cbd0}
 .wrap{max-width:1120px;margin:auto;padding:0 14px 100px}.hero{margin-top:16px;background:var(--navy2);padding:16px;border-radius:18px}.hero h1{font-size:22px;line-height:1.2;margin:4px 0 8px}.hero p{margin:0;color:#d1dce1;font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:#203c4b;padding:12px;border-radius:13px}.stat small{display:block;color:#b9cbd3}.stat strong{font-size:20px;color:white}
 nav{display:flex;gap:7px;overflow:auto;padding:14px 0 10px;position:sticky;top:0;background:var(--cream);z-index:5}
 nav button{border:0;background:#e8e9e5;color:#53616a;padding:9px 12px;border-radius:999px;white-space:nowrap;font-weight:700}nav button.active{background:var(--navy);color:white;box-shadow:0 4px 12px #0b243826}
@@ -46,30 +46,167 @@ footer{text-align:center;color:#849099;font-size:11px;padding:25px 0}
 .recovery-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f1ef}.recovery-item:last-child{border:0}.recovery-item input{width:18px;height:18px;margin-top:3px;accent-color:var(--green)}.recovery-meta{display:block;color:var(--muted);font-size:11px;margin-top:3px}.history-row{padding:10px 0;border-bottom:1px solid #f0f1ef}.history-row:last-child{border:0}.status-done{color:var(--green);font-weight:800}.status-missed{color:var(--red);font-weight:800}
 @media(max-width:420px){.agenda-item{grid-template-columns:68px 1fr;padding:10px}.agenda-time{font-size:11px}}
 
+
+.energy-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.energy-option{border:1px solid var(--line);border-radius:12px;padding:11px 8px;background:#fff;text-align:center;cursor:pointer;font-weight:750;color:var(--ink)}
+.energy-option.active{border:2px solid var(--orange);background:#fff7ed}
+.energy-option small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.module{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+.module h3{margin-bottom:4px}
+.note{background:#fff7ed;border:1px solid #f8dfc1;padding:11px;border-radius:12px;color:#75430f;font-size:13px}
+
+/* MY GROWTH v5.1 — Japanese morning routine */
+.jp-hero{background:linear-gradient(135deg,#fff8ef,#fff);border:1px solid #f4dfc7;border-radius:16px;padding:16px;margin:10px 0}
+.jp-time{font-size:28px;font-weight:900;letter-spacing:-.8px;color:var(--navy);line-height:1.15}
+.jp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.jp-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.jp-step b{display:block;font-size:13px;color:var(--navy)}.jp-step small{font-size:11px;color:var(--muted)}
+.jp-day{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #f0f1ef}
+.jp-day:last-child{border-bottom:0}.jp-day strong{display:block;font-size:13px}.jp-day small{display:block;color:var(--muted);font-size:12px}
+.jp-day.today{background:#fff8ef;border-radius:10px;padding:11px;margin:0 -8px;border:1px solid #f4dfc7}
+.jp-timer{font-size:22px;font-weight:850;color:var(--navy);font-variant-numeric:tabular-nums}
+.jp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jp-actions .btn{flex:1 1 130px}
+.jp-progress-note{font-size:12px;color:var(--muted)}
+@media(max-width:420px){.jp-steps{gap:5px}.jp-step{padding:8px}.jp-step b{font-size:12px}.jp-time{font-size:25px}}
+
+
+
+/* MY GROWTH v5.2 — Japanese-inspired visual refresh (washi / sakura / indigo) */
+:root{
+ --navy:#29364d;--navy2:#3c4b63;--orange:#c96550;--cream:#f7f4ee;--ink:#29364d;
+ --muted:#7c7c80;--line:#e9e2d9;--green:#66836c;--red:#b85d5d;--white:#fffdf9;
+ --sakura:#e9b9c2;--washi:#fbf8f2;--indigo:#29364d;--vermillion:#c96550;--moss:#718a73;
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f8f5ef 0%,#f5f2ec 55%,#f8f6f1 100%);color:var(--ink);font-family:Inter,"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
+header{position:relative;overflow:hidden;background:linear-gradient(128deg,#26344b 0%,#34445d 58%,#4a5368 100%);border-radius:0 0 30px 30px;box-shadow:0 14px 34px #29364d24}
+header:before,header:after{content:"";position:absolute;border-radius:50%;pointer-events:none;opacity:.17}
+header:before{width:210px;height:210px;right:-45px;top:-92px;background:radial-gradient(circle at 35% 35%,#f3cbd0 0 5px,transparent 6px),radial-gradient(circle at 65% 30%,#f3cbd0 0 5px,transparent 6px),radial-gradient(circle at 50% 58%,#f3cbd0 0 6px,transparent 7px),radial-gradient(circle at 25% 70%,#f3cbd0 0 5px,transparent 6px),radial-gradient(circle at 78% 76%,#f3cbd0 0 5px,transparent 6px)}
+header:after{width:150px;height:150px;right:105px;bottom:-105px;border:1px solid #f3cbd0;box-shadow:0 0 0 12px #f3cbd00a,0 0 0 26px #f3cbd00a}
+.top,.hero{position:relative;z-index:1}
+.brand{color:#d9d8d5;letter-spacing:2.4px;font-size:10px}
+.logo{font-size:27px;letter-spacing:1.5px;font-weight:850}
+.jp-motto{margin-top:3px;color:#f0cbd0;font-size:12px;letter-spacing:.04em}
+.jp-motto span{color:#d7d9df;font-size:10px;letter-spacing:.02em;margin-left:5px}
+.date{color:#e0e0e1}
+.hero{background:linear-gradient(135deg,#46556d 0%,#3a4a63 100%);border:1px solid #ffffff20;border-radius:22px;padding:19px;box-shadow:inset 0 1px #ffffff12}
+.hero h1{font-size:25px;letter-spacing:-.7px;line-height:1.18}
+.hero p{color:#e0e1e4}
+.pill{background:#f4e3e2;color:#92534f;border:1px solid #ecd0d0;letter-spacing:.025em}
+.stats{gap:10px}
+.stat{background:#ffffff13;border:1px solid #ffffff1c;border-radius:15px;backdrop-filter:blur(5px)}
+.stat small{color:#d8dce1}.stat strong{color:#fffaf5}
+.wrap{max-width:1160px}
+nav{background:rgba(247,244,238,.94);backdrop-filter:blur(12px);gap:8px;padding:15px 0 11px}
+nav button{background:#eee9e1;color:#60616a;border:1px solid transparent;border-radius:999px;padding:10px 15px;transition:all .18s ease}
+nav button:hover{background:#e8ded8;color:var(--ink)}
+nav button.active{background:var(--navy);color:#fffdf9;box-shadow:0 5px 14px #29364d25}
+.card{background:rgba(255,253,249,.96);border:1px solid #e9e2d9;border-radius:20px;padding:19px;box-shadow:0 7px 22px #3d35420a}
+.card h2{font-size:18px;letter-spacing:-.25px;color:#303d53}
+.card h3{color:#3d4960}
+.btn{background:var(--navy);border-radius:12px;box-shadow:0 4px 10px #29364d14}
+.btn.orange{background:var(--vermillion);color:#fffaf6}
+.btn.secondary{background:#eee9e1;color:#3c4659;box-shadow:none}
+.btn:hover{filter:brightness(1.06)}
+input,textarea,select{background:#fffefa;border-color:#e5ddd3;border-radius:12px;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:3px solid #e9b9c233;border-color:#d69ca7}
+label.field{color:#64636a}
+.progress{background:#eee9e1;height:9px}.progress i{background:linear-gradient(90deg,#718a73,#9bb28f)}
+.task{border-bottom-color:#f0ebe4}.task input{accent-color:#718a73}
+.day,.module{background:#fffefa;border-color:#e9e2d9;border-radius:15px}
+.day.rest{background:#f4f0e9}
+.agenda-item{border-color:#e9e2d9;border-radius:15px;background:#fffefa}
+.agenda-item.current{border:1.5px solid #d68b7e;background:#fff6f2}
+.agenda-next,.note{background:#fbf0eb;border-color:#efd6cf;color:#805047;border-radius:14px}
+.agenda-next strong{color:#92534f}
+.energy-option{border-color:#e9e2d9;background:#fffefa;border-radius:14px}
+.energy-option.active{border:1.5px solid #d68b7e;background:#fff4f1}
+.jp-hero{background:linear-gradient(135deg,#fff4f1 0%,#fffdf9 75%);border-color:#efd9d4;border-radius:18px;position:relative;overflow:hidden}
+.jp-hero:after{content:"桜";position:absolute;right:12px;top:2px;font-family:serif;font-size:64px;color:#e8c1c4;opacity:.25;pointer-events:none}
+.jp-time{color:#29364d;letter-spacing:-1.2px}
+.jp-step{background:#fffefa;border-color:#eee4df;border-radius:14px}
+.jp-step b{color:#45536b}
+.jp-day.today{background:#fff4f1;border-color:#efd9d4}
+.jp-timer{color:#29364d}
+.jp-actions .btn.orange{background:#c96550}
+footer{color:#98918a}
+/* Subtle Japanese paper texture without external assets */
+.card,.day,.module,.jp-step{background-image:linear-gradient(135deg,#ffffff50,transparent 55%)}
+@media(min-width:760px){.hero{padding:24px}.hero h1{font-size:32px}.card{padding:23px}nav button{padding:10px 17px}}
+@media(max-width:600px){header{border-radius:0 0 25px 25px}.logo{font-size:24px}.jp-motto{font-size:11px}.jp-motto span{display:block;margin-left:0;margin-top:1px}.hero{padding:16px}.hero h1{font-size:23px}.card{border-radius:17px;padding:15px}.card h2{font-size:17px}nav{background:rgba(255,253,249,.97);border-top:1px solid #e9e2d9;box-shadow:0 -8px 24px #29364d12}nav button{background:#f0ebe4}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">YOUR PERSONAL OPERATING SYSTEM</div><div class="logo">MY GROWTH.</div></div><div class="date" id="today"></div></div>
-<div class="hero"><div class="pill">30-DAY BUILDING HABIT</div><h1>Build your future,<br>one day at a time.</h1><p>Freelance • Japanese • Portfolio • Personal branding</p>
-<div class="stats"><div class="stat"><small>Freelance income</small><strong id="totalIncome">Rp0</strong></div><div class="stat"><small>Target bulanan</small><strong>Rp1.000.000</strong></div></div></div></header>
+<header><div class="top"><div><div class="brand" data-i18n="brand">YOUR PERSONAL OPERATING SYSTEM</div><div class="logo">MY GROWTH.</div><div class="jp-motto">毎日、少しずつ。 <span>Grow a little every day</span></div><div class="lang-switch" aria-label="Language selector"><button type="button" data-lang="id" class="active">ID · Indonesia</button><button type="button" data-lang="jp">JP · 日本語</button></div></div><div class="date" id="today"></div></div>
+<div class="hero"><div class="pill" data-i18n="habit">30-DAY BUILDING HABIT</div><h1 data-i18n="hero.title">Build your future,<br>one day at a time.</h1><p data-i18n="hero.desc">Freelance • Japanese • Portfolio • Personal branding</p>
+<div class="stats"><div class="stat"><small data-i18n="income">Freelance income</small><strong id="totalIncome">Rp0</strong></div><div class="stat"><small data-i18n="monthlyTarget">Target bulanan</small><strong>Rp1.000.000</strong></div></div></div></header>
 <div class="wrap">
 <nav id="nav">
-<button class="active" data-tab="home">Home</button><button data-tab="schedule">Jadwal</button><button data-tab="tracker">30 Hari</button><button data-tab="project">Coffee Shop</button><button data-tab="income">Income</button><button data-tab="brand">Branding</button><button data-tab="instagram">Instagram</button><button data-tab="history">History</button>
+<button class="active" data-tab="home" data-i18n="nav.Home">Home</button><button data-tab="schedule" data-i18n="nav.Jadwal">Jadwal</button><button data-tab="tracker" data-i18n="nav.30 Hari">30 Hari</button><button data-tab="project" data-i18n="nav.Coffee Shop">Coffee Shop</button><button data-tab="income" data-i18n="nav.Income">Income</button><button data-tab="brand" data-i18n="nav.Branding">Branding</button><button data-tab="instagram" data-i18n="nav.Instagram">Instagram</button><button data-tab="japanese" data-i18n="nav.Japanese">Japanese</button><button data-tab="career" data-i18n="nav.Japan Career">Japan Career</button><button data-tab="history" data-i18n="nav.History">History</button>
 </nav>
 <section id="home" class="active">
+<div class="card" id="morningJapaneseCard">
+ <div class="agenda-head"><h2 data-i18n="morningJapanese">Morning Japanese</h2><span class="pill" data-i18n="mainRoutine">Rutinitas utama</span></div>
+ <div class="jp-hero">
+  <div class="muted" data-i18n="weekdayMorning">Senin–Jumat · Mulai pukul 07.00</div>
+  <div class="jp-time">07.00–07.15</div>
+  <h3 id="jpTodayFocus" style="margin:8px 0 4px">Japanese N5</h3>
+  <p class="muted" id="jpTodayDescription" style="margin:0">15 menit setiap pagi untuk membangun fondasi N5.</p>
+  <div class="progress"><i id="jpMorningProgress"></i></div>
+  <div class="jp-progress-note" id="jpMorningStatus">Progress minggu ini: 0/5 sesi.</div>
+ </div>
+ <div class="jp-steps">
+  <div class="jp-step"><b>5 menit</b><small>Review materi</small></div>
+  <div class="jp-step"><b>5 menit</b><small>Latihan</small></div>
+  <div class="jp-step"><b>5 menit</b><small>Recall tanpa catatan</small></div>
+ </div>
+ <div class="jp-timer" id="jpMorningTimer">15:00</div>
+ <p class="muted" id="jpMorningTimerStatus">Timer belum dimulai. Setelah selesai belajar, tandai sesi secara manual.</p>
+ <div class="jp-actions">
+  <button class="btn orange" id="jpMorningStart" data-i18n="start15">Mulai 15 menit</button>
+  <button class="btn secondary" id="jpMorningQuick" data-i18n="quick5">Mode singkat 5 menit</button>
+  <button class="btn" id="jpMorningComplete" data-i18n="markDone">Tandai selesai</button>
+ </div>
+ <p class="muted" id="jpMorningSaveStatus" aria-live="polite">Progress hanya tercatat jika kamu menandai sesi selesai.</p>
+</div>
 <div class="card">
-<div class="agenda-head"><h2>Agenda hari ini</h2><span class="pill" id="todayType">—</span></div>
+ <h2 data-i18n="energyCheck">Energy Check</h2><p class="muted">Pilih beban kerja sesuai energi hari ini. Konsistensi tidak berarti memaksakan durasi penuh.</p>
+ <div class="energy-options">
+  <button class="energy-option" data-energy="low">Rendah<small>5–15 menit</small></button>
+  <button class="energy-option" data-energy="medium">Cukup<small>30 menit</small></button>
+  <button class="energy-option" data-energy="high">Baik<small>60 menit</small></button>
+ </div>
+ <p class="muted" id="energyAdvice">Belum memilih kondisi energi.</p>
+ <p class="muted">Prioritas: Coffee Senja. Alternatif: portfolio atau client hunting. Sabtu tetap opsional.</p>
+</div>
+<div class="card">
+<div class="agenda-head"><h2 data-i18n="todayAgenda">Agenda hari ini</h2><span class="pill" id="todayType">—</span></div>
 <h3 id="todayTask">Memuat agenda...</h3><p class="muted" id="todayDesc"></p>
 <div class="agenda-next" id="nextAction"><strong>Langkah berikutnya</strong><span class="muted">Menyiapkan agenda...</span></div>
 <div class="agenda-list" id="todayAgenda"></div><div class="agenda-next" style="margin-top:14px"><strong>Pending Tasks · Recovery</strong><span class="muted">Tugas terlewat akan dibawa ke sesi berikutnya. Centang setelah benar-benar dikerjakan.</span><div id="pendingTasks" style="margin-top:8px"></div></div>
-<div class="row" style="margin-top:12px"><span class="muted">Timer fokus 60 menit</span><button class="btn small" id="startSession">Mulai timer</button></div>
+<div class="row" style="margin-top:12px"><span class="muted">Timer fokus sesuai Energy Check</span><button class="btn small" id="startSession">Mulai timer</button></div>
 <p class="muted" id="timer">Timer belum dimulai.</p>
 </div>
-<div class="card"><div class="row"><h2>Target 30 hari</h2><strong id="streakCount">0/30</strong></div><div class="progress"><i id="overallProgress"></i></div><p class="muted">Centang hari produktif di tab 30 Hari. Selasa dan Kamis adalah hari kelas Jepang, bukan hari freelance.</p></div>
-<div class="card"><h2>Satu target project berikutnya</h2><p class="muted" id="nextProjectTask">Memuat tugas berikutnya...</p><p class="muted">Jangan lompat-lompat. Selesaikan urutan project KOPI SENJA satu per satu.</p></div>
-<div class="card"><h2>Pengingat</h2><p class="muted">Aktifkan izin notifikasi. Pengingat otomatis 20.30 hanya bisa dijamin saat aplikasi terbuka; untuk pengingat saat aplikasi tertutup, impor jadwal ke Google Calendar.</p><div class="row"><button class="btn" id="enableNotif">Aktifkan notifikasi</button><span class="muted" id="notifStatus">Belum diaktifkan</span></div></div>
+<div class="card"><div class="row"><h2 data-i18n="thirtyDayTarget">Target 30 hari</h2><strong id="streakCount">0/30</strong></div><div class="progress"><i id="overallProgress"></i></div><p class="muted">Centang hari produktif di tab 30 Hari. Selasa dan Kamis adalah hari kelas Jepang, bukan hari freelance.</p></div>
+<div class="card"><h2 data-i18n="nextProject">Satu target project berikutnya</h2><p class="muted" id="nextProjectTask">Memuat tugas berikutnya...</p><p class="muted">Jangan lompat-lompat. Selesaikan urutan project KOPI SENJA satu per satu.</p></div>
+<div class="card"><h2 data-i18n="reminders">Pengingat</h2><p class="muted">Aktifkan izin notifikasi. Pengingat 07.00 untuk Japanese dan pengingat malam hanya berjalan saat aplikasi terbuka; untuk pengingat saat aplikasi tertutup, impor jadwal ke Google Calendar.</p><div class="row"><button class="btn" id="enableNotif" data-i18n="enableNotifications">Aktifkan notifikasi</button><span class="muted" id="notifStatus">Belum diaktifkan</span></div></div>
 </section>
 <section id="schedule">
+
+<div class="card"><h2>Morning Japanese · Senin–Jumat</h2>
+<p class="muted">Rutinitas pagi tetap dan ringan. Belajar 15 menit mulai pukul 07.00, lalu lanjut mandi dan bersiap kerja.</p>
+<div class="jp-time">07.00–07.15 · 15 menit</div>
+<div class="jp-day"><span><strong>Senin</strong><small>Vocabulary N5 · kosakata dan contoh kalimat</small></span><b>5 + 5 + 5m</b></div>
+<div class="jp-day"><span><strong>Selasa</strong><small>Bunpou N5 · pola kalimat dan latihan</small></span><b>5 + 5 + 5m</b></div>
+<div class="jp-day"><span><strong>Rabu</strong><small>Kanji N5 · bentuk, bacaan, dan arti</small></span><b>5 + 5 + 5m</b></div>
+<div class="jp-day"><span><strong>Kamis</strong><small>Listening & Speaking · dengar dan ucapkan</small></span><b>5 + 5 + 5m</b></div>
+<div class="jp-day"><span><strong>Jumat</strong><small>Weekly Review · kuis dan recall materi</small></span><b>5 + 5 + 5m</b></div>
+<p class="muted">Sabtu fleksibel untuk latihan tambahan. Minggu istirahat. Jika terlambat, lakukan versi 5 menit; tidak perlu menggandakan materi keesokan hari.</p>
+</div>
 <div class="card"><h2>Jadwal mingguan</h2><div class="grid2" id="weekGrid"></div></div>
 <div class="card">
 <h2>Atur jam les Jepang</h2>
@@ -78,7 +215,7 @@ footer{text-align:center;color:#849099;font-size:11px;padding:25px 0}
 <div><label class="field">Mulai les</label><input id="jpStart" type="time"></div>
 <div><label class="field">Selesai les</label><input id="jpEnd" type="time"></div>
 </div>
-<button class="btn small" id="saveJapaneseTime" style="margin-top:10px">Simpan jam les</button>
+<button class="btn small" id="saveJapaneseTime" style="margin-top:10px" data-i18n="saveClassTime">Simpan jam les</button>
 <p class="muted" id="jpTimeStatus">Jam les belum diatur.</p>
 </div>
 <div class="card"><h2>Ritme kerja mingguan</h2>
@@ -91,8 +228,8 @@ footer{text-align:center;color:#849099;font-size:11px;padding:25px 0}
 <div class="barline"><span><b>Minggu · 10.00–10.45</b><br><small class="muted">Publish konten + review mingguan; sisanya istirahat</small></span><b>Review</b></div>
 <p class="muted">Jam ini adalah blok kerja yang disarankan. Kalau ada lembur atau perjalanan, geser bloknya—jangan mengorbankan tidur.</p>
 </div>
-<div class="card"><h2>Google Calendar</h2><p class="muted">Unduh file kalender untuk memasukkan sesi freelance berulang setiap Senin, Rabu, Jumat, dan Sabtu pukul 20.30–21.30 WIB ke Google Calendar.</p><button class="btn" id="downloadIcs">Unduh jadwal .ics</button><p class="muted">Setelah diunduh, buka Google Calendar melalui browser → Settings → Import & export → Import → pilih file .ics. Kelas Jepang belum diberi jam karena jam kelasnya belum diketahui.</p></div>
-<div class="card"><h2>Backup & pindah perangkat</h2><p class="muted">Data tersimpan di browser masing-masing perangkat. Ekspor backup dari Android, lalu impor file yang sama di laptop (atau sebaliknya) untuk menyalin progres.</p><div class="row" style="flex-wrap:wrap"><button class="btn orange" id="exportBackup">Ekspor backup</button><label class="btn secondary" for="importBackup" style="cursor:pointer">Impor backup</label><input id="importBackup" type="file" accept="application/json,.json" style="display:none"></div><p class="muted" id="backupStatus" aria-live="polite">Backup tidak sama dengan sinkronisasi otomatis.</p></div>
+<div class="card"><h2>Google Calendar</h2><p class="muted">Unduh file kalender untuk memasukkan sesi freelance berulang setiap Senin, Rabu, Jumat, dan Sabtu pukul 20.30–21.30 WIB ke Google Calendar.</p><button class="btn" id="downloadIcs" data-i18n="downloadCalendar">Unduh jadwal .ics</button><p class="muted">Setelah diunduh, buka Google Calendar melalui browser → Settings → Import & export → Import → pilih file .ics. Kelas Jepang belum diberi jam karena jam kelasnya belum diketahui.</p></div>
+<div class="card"><h2>Backup & pindah perangkat</h2><p class="muted">Data tersimpan di browser masing-masing perangkat. Ekspor backup dari Android, lalu impor file yang sama di laptop (atau sebaliknya) untuk menyalin progres.</p><div class="row" style="flex-wrap:wrap"><button class="btn orange" id="exportBackup" data-i18n="exportBackup">Ekspor backup</button><label class="btn secondary" for="importBackup" style="cursor:pointer" data-i18n="importBackup">Impor backup</label><input id="importBackup" type="file" accept="application/json,.json" style="display:none"></div><p class="muted" id="backupStatus" aria-live="polite">Backup tidak sama dengan sinkronisasi otomatis.</p></div>
 </section>
 <section id="tracker">
 <div class="card"><div class="row"><h2>30-Day Consistency</h2><span class="pill" id="trackerCount">0 hari</span></div><p class="muted">Tandai hari saat lu mengerjakan tugas. Targetnya konsisten, bukan sempurna.</p><div class="progress"><i id="trackerProgress"></i></div><div id="days"></div><button class="btn secondary small" id="resetTracker">Reset tracker</button></div>
@@ -131,23 +268,75 @@ Building responsive websites for small businesses.
 HTML • CSS • JavaScript
 Portfolio & inquiries ↓</div><p class="muted">Gunakan email bisnis atau link portofolio saat sudah tersedia. Jangan cantumkan klaim klien atau pengalaman yang belum benar-benar ada.</p></div>
 </section>
+
+<section id="japanese">
+ <div class="card"><h2>Morning Japanese · 07.00–07.15</h2>
+ <p class="muted">Rutinitas Senin–Jumat. Satu topik utama per hari, 15 menit saja.</p>
+ <div id="jpMorningWeek"></div>
+ <div class="jp-steps"><div class="jp-step"><b>07.00–07.05</b><small>Review</small></div><div class="jp-step"><b>07.05–07.10</b><small>Latihan</small></div><div class="jp-step"><b>07.10–07.15</b><small>Recall</small></div></div>
+ <p class="muted">Sabtu: latihan tambahan jika ada waktu. Minggu: istirahat. Materi yang terlewat tidak menumpuk.</p>
+ </div>
+ <div class="card"><h2>Japanese Learning Tracker · Beginner to N5</h2>
+ <p class="muted">Mulai dari fondasi. Jangan lompat ke N4 sebelum fondasi N5 cukup kuat.</p>
+ <div class="note">Urutan: Hiragana & Katakana → Vocabulary N5 → Kanji N5 → Bunpou N5 → Listening → Speaking → Evaluasi N5.</div>
+ <div id="jpModules" style="margin-top:12px"></div>
+ </div>
+ <div class="card"><h3>Weekly & Monthly Evaluation</h3>
+ <label class="field">Catatan evaluasi minggu ini</label><textarea id="jpWeeklyNote" rows="3" placeholder="Materi yang sudah dikuasai, yang masih sulit, dan langkah berikutnya..."></textarea>
+ <button class="btn small" id="saveJpWeekly" style="margin-top:8px">Simpan evaluasi</button>
+ <p class="muted" id="jpWeeklyStatus"></p>
+ </div>
+</section>
+<section id="career">
+ <div class="card"><h2>Japan Career 2027</h2><p class="muted">Bangun dua jalur secara bertahap. Plan A untuk frontend/web, Plan B memanfaatkan pengalaman coding dan robotics instruction.</p>
+ <h3>Plan A · Frontend / Web Developer</h3><div id="careerA"></div>
+ <h3 style="margin-top:18px">Plan B · Coding / Robotics / STEM Instructor</h3><div id="careerB"></div>
+ </div>
+ <div class="card"><h3>Japan Job Hunting Tracker</h3><div id="jobTasks"></div>
+ <label class="field">Perusahaan / posisi / catatan lamaran</label><input id="jobEntry" placeholder="Nama perusahaan — posisi — status">
+ <button class="btn small" id="addJobEntry" style="margin-top:8px">Tambah catatan</button><div id="jobEntries" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h3>Japan Preparation Fund</h3><p class="muted">Catat tabungan khusus persiapan Jepang secara terpisah dari income freelance.</p>
+ <div class="money" id="japanFundTotal">Rp0</div>
+ <label class="field">Tambah tabungan (Rp)</label><input id="japanFundAmount" type="number" min="1" placeholder="100000">
+ <button class="btn small" id="addJapanFund" style="margin-top:8px">Catat tabungan</button>
+ <div id="japanFundLog" style="margin-top:10px"></div>
+ </div>
+</section>
 <section id="history"><div class="card"><h2>Activity History</h2><p class="muted">Riwayat tugas selesai dan terlewat. Catatan lama tidak akan diubah saat tugas recovery diselesaikan.</p><div id="historyList"></div></div></section>
 
-<footer>MY GROWTH • Agenda berubah otomatis mengikuti hari dan tanggal. Data tersimpan di perangkat ini; backup berkala disarankan.</footer>
+<footer>MY GROWTH v5.3 • Japanese-inspired bilingual edition • Morning Japanese 07.00–07.15 · Data tersimpan di perangkat ini; backup manual berkala disarankan.</footer>
 </div>
 <script>
 const $=s=>document.querySelector(s);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+// Bilingual interface: Indonesian is the default; Japanese is an optional UI language.
+const uiTranslations={
+ id:{brand:"YOUR PERSONAL OPERATING SYSTEM",habit:"30-DAY BUILDING HABIT","hero.title":"Build your future,<br>one day at a time.","hero.desc":"Freelance • Japanese • Portfolio • Personal branding",income:"Freelance income",monthlyTarget:"Target bulanan",morningJapanese:"Morning Japanese",mainRoutine:"Rutinitas utama",weekdayMorning:"Senin–Jumat · Mulai pukul 07.00",energyCheck:"Energy Check",todayAgenda:"Agenda hari ini",thirtyDayTarget:"Target 30 hari",nextProject:"Satu target project berikutnya",reminders:"Pengingat",start15:"Mulai 15 menit",quick5:"Mode singkat 5 menit",markDone:"Tandai selesai",enableNotifications:"Aktifkan notifikasi",exportBackup:"Ekspor backup",importBackup:"Impor backup",saveClassTime:"Simpan jam les",downloadCalendar:"Unduh jadwal .ics", "nav.Home":"Home","nav.Jadwal":"Jadwal","nav.30 Hari":"30 Hari","nav.Coffee Shop":"Coffee Shop","nav.Income":"Income","nav.Branding":"Branding","nav.Instagram":"Instagram","nav.Japanese":"Japanese","nav.Japan Career":"Japan Career","nav.History":"History"},
+ jp:{brand:"あなたのパーソナル成長システム",habit:"30日間の成長習慣","hero.title":"未来をつくろう。<br>毎日、少しずつ。","hero.desc":"副業 • 日本語 • ポートフォリオ • 個人ブランディング",income:"副業収入",monthlyTarget:"月間目標",morningJapanese:"朝の日本語学習",mainRoutine:"毎日の習慣",weekdayMorning:"月曜日〜金曜日 · 朝7時スタート",energyCheck:"今日のエネルギー",todayAgenda:"今日の予定",thirtyDayTarget:"30日間の目標",nextProject:"次のプロジェクト目標",reminders:"リマインダー",start15:"15分学習を始める",quick5:"5分だけ学習",markDone:"完了にする",enableNotifications:"通知を有効にする",exportBackup:"バックアップを書き出す",importBackup:"バックアップを読み込む",saveClassTime:"授業時間を保存",downloadCalendar:"カレンダーをダウンロード", "nav.Home":"ホーム","nav.Jadwal":"予定","nav.30 Hari":"30日間","nav.Coffee Shop":"コーヒー店","nav.Income":"収入","nav.Branding":"ブランド","nav.Instagram":"インスタ","nav.Japanese":"日本語学習","nav.Japan Career":"日本での仕事","nav.History":"履歴"}
+};
+function setLanguage(lang){const chosen=uiTranslations[lang]?lang:"id";localStorage.setItem("mg_language",chosen);document.documentElement.lang=chosen==="jp"?"ja":"id";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;const value=uiTranslations[chosen][key];if(value!==undefined)el.innerHTML=value;});document.querySelectorAll("[data-lang]").forEach(btn=>{btn.classList.toggle("active",btn.dataset.lang===chosen);btn.setAttribute("aria-pressed",String(btn.dataset.lang===chosen));});}
+document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
+setLanguage(load("mg_language","id"));
 const days=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const jpMorningPlan={
+ 1:{title:"Vocabulary N5",detail:"Pelajari 5 kosakata, baca contoh kalimat, lalu ingat kembali tanpa melihat catatan."},
+ 2:{title:"Bunpou N5",detail:"Pelajari satu pola kalimat, buat 2 contoh, lalu ucapkan dengan suara keras."},
+ 3:{title:"Kanji N5",detail:"Review 3–5 kanji: bentuk, arti, bacaan, dan satu contoh penggunaan."},
+ 4:{title:"Listening & Speaking",detail:"Dengarkan dialog pendek, tangkap kata kunci, lalu tirukan 2–3 kalimat."},
+ 5:{title:"Weekly Review",detail:"Kuis singkat kosakata, bunpou, kanji, dan ucapkan kalimat tanpa melihat catatan."}
+};
+const jpMorningDays=[1,2,3,4,5];
+let jpMorningLog=load("mg_jp_morning_log",{}), jpMorningTimerId=null, jpMorningRemaining=900;
 const schedule={
-1:["Coding KOPI SENJA","Satu target: lanjutkan fitur website. Selesaikan satu bagian, bukan pindah-pindah tugas."],
-2:["Les Bahasa Jepang","Ikuti kelas. Setelah kelas, review 5–10 kosakata selama 15 menit."],
-3:["Coding + Portfolio","Lanjutkan website, lalu simpan screenshot progress untuk portfolio."],
-4:["Les Bahasa Jepang","Ikuti kelas. Setelah kelas, review catatan dan ucapkan 5 kalimat."],
-5:["Instagram Design","Buat satu konten untuk akun freelance: desain, caption, lalu simpan draft."],
-6:["Portfolio + Client Hunting","Rapikan website dan cari/hubungi satu calon klien UMKM."],
-0:["Publish + Weekly Review","Publish konten bila siap, evaluasi minggu ini, lalu istirahat."]
+1:["Frontend Development + Portfolio","Pagi: 30–45 menit frontend. Malam 20.30: sesi portfolio/freelance 60 menit; mulai dari Coffee Senja."],
+2:["Japanese Vocabulary & Bunpou N5","Pagi: 30–45 menit kosakata dan bunpou dasar. Malam 19.30–21.00 kelas Jepang; tidak ada target freelance."],
+3:["Instagram Design","Pagi: 30–45 menit desain Instagram. Malam 20.30: sesi portfolio/freelance 60 menit."],
+4:["Japanese Listening & Speaking","Pagi: 30–45 menit listening dan speaking dasar. Malam 19.30–21.00 kelas Jepang; tidak ada target freelance."],
+5:["Instagram Content + Japan Job Preparation","Pagi: 30–45 menit konten Instagram dan persiapan karier Jepang. Malam 20.30: sesi portfolio/freelance 60 menit."],
+6:["Optional Portfolio Session","Sesi 20.30 bersifat opsional. Jika energi rendah, cukup 5–15 menit; jika tidak, istirahat."],
+0:["Weekly Review + Rest","Review singkat progres mingguan, atur prioritas berikutnya, lalu istirahat."]
 };
 const agendaPlans={
 1:[
@@ -174,14 +363,10 @@ const agendaPlans={
 {time:"21:10–21:30",start:1270,end:1290,title:"Caption & simpan draft",detail:"Tulis caption singkat, CTA, cek typo, lalu simpan draft."}
 ],
 6:[
-{time:"17:00–17:10",start:1020,end:1030,title:"Tentukan target portfolio",detail:"Pilih satu perbaikan yang paling berdampak pada website."},
-{time:"17:10–17:40",start:1030,end:1060,title:"Polish website",detail:"Cek tampilan HP, tombol, teks, dan kecepatan. Perbaiki satu masalah."},
-{time:"17:40–18:00",start:1060,end:1080,title:"Cari satu calon klien",detail:"Temukan satu UMKM yang websitenya belum ada/kurang baik. Catat nama dan kontak publiknya."}
+ {time:"20:30 · Opsional",start:1230,end:1290,title:"Pilihan ringan atau sesi portfolio",detail:"Opsional. Energi rendah: 5–15 menit untuk satu langkah kecil. Energi cukup: lanjutkan Coffee Senja atau client hunting. Boleh dilewati tanpa utang tugas."}
 ],
 0:[
-{time:"10:00–10:20",start:600,end:620,title:"Publish atau jadwalkan konten",detail:"Publish jika konten sudah layak. Kalau belum, jadwalkan—jangan memaksakan konten asal jadi."},
-{time:"10:20–10:45",start:620,end:645,title:"Review mingguan",detail:"Catat apa yang selesai, hambatan, dan tiga prioritas minggu depan."},
-{time:"Setelah 10:45",start:null,end:null,title:"Istirahat",detail:"Minggu bukan hari untuk mengejar semua pekerjaan yang tertunda."}
+ {time:"Fleksibel",start:null,end:null,title:"Weekly Review singkat",detail:"Catat yang benar-benar selesai, pilih tiga prioritas minggu depan, lalu istirahat."}
 ]
 };
 const project=["Tentukan brand dan konsep KOPI SENJA","Buat wireframe di Figma","Siapkan aset visual","Buat struktur HTML","Styling navbar dan hero","Styling about dan menu","Styling gallery dan footer","Responsive design","JavaScript interaktif","Integrasi tombol WhatsApp","Animation dan polishing","Testing website","Deploy ke GitHub Pages","Dokumentasi portofolio"];
@@ -301,14 +486,46 @@ function renderAgenda(now=new Date()){
  $("#todayDesc").textContent += ` · ${complete}/${plans.length} langkah selesai`;
 }
 
+function renderJapaneseMorning(now=new Date()){
+ const dow=now.getDay(), key=dateKey(now), plan=jpMorningPlan[dow];
+ const focusEl=$("#jpTodayFocus"), descEl=$("#jpTodayDescription");
+ if(plan){if(focusEl)focusEl.textContent=plan.title;if(descEl)descEl.textContent=plan.detail;}
+ else {if(focusEl)focusEl.textContent=dow===6?"Latihan tambahan (opsional)":"Hari istirahat";if(descEl)descEl.textContent=dow===6?"Gunakan waktu luang untuk mengulang materi yang masih sulit.":"Tidak ada target belajar wajib hari ini. Istirahat juga bagian dari konsistensi.";}
+ const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate());monday.setDate(monday.getDate()-((dow+6)%7));
+ const done=jpMorningDays.filter(d=>{const date=new Date(monday);date.setDate(date.getDate()+(d-1));return !!jpMorningLog[dateKey(date)];}).length;
+ const progress=$("#jpMorningProgress");if(progress)progress.style.width=(done/5*100)+"%";
+ const status=$("#jpMorningStatus");if(status)status.textContent=`Progress minggu ini: ${done}/5 sesi selesai.`;
+ const week=$("#jpMorningWeek");
+ if(week){week.innerHTML=jpMorningDays.map(d=>{const date=new Date(monday);date.setDate(date.getDate()+(d-1));const k=dateKey(date),p=jpMorningPlan[d],isToday=d===dow,completed=!!jpMorningLog[k];return `<div class="jp-day ${isToday?"today":""}"><span><strong>${days[d]}${isToday?" · Hari ini":""}</strong><small>${p.title} · ${k}</small></span><b class="${completed?"status-done":""}">${completed?"SELESAI":"07.00–07.15"}</b></div>`}).join("");}
+ const saveStatus=$("#jpMorningSaveStatus");if(saveStatus)saveStatus.textContent=jpMorningLog[key]?"Sesi hari ini sudah tercatat selesai.":"Progress hanya tercatat jika kamu menandai sesi selesai.";
+ const completeBtn=$("#jpMorningComplete");if(completeBtn){completeBtn.disabled=!plan||!!jpMorningLog[key];completeBtn.textContent=jpMorningLog[key]?"Sudah selesai hari ini":"Tandai selesai";}
+}
+function startJapaneseTimer(seconds){
+ if(jpMorningTimerId)clearInterval(jpMorningTimerId);
+ jpMorningRemaining=seconds;
+ const timer=$("#jpMorningTimer"), status=$("#jpMorningTimerStatus");
+ const tick=()=>{const m=Math.floor(jpMorningRemaining/60),s=jpMorningRemaining%60;if(timer)timer.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;if(jpMorningRemaining<=0){clearInterval(jpMorningTimerId);jpMorningTimerId=null;if(status)status.textContent="Waktu belajar selesai. Tandai selesai hanya jika kamu benar-benar sudah belajar.";if("Notification"in window&&Notification.permission==="granted")new Notification("MY GROWTH — Japanese",{body:"Sesi 15 menit selesai. Catat progres jika sudah selesai belajar."});return;}jpMorningRemaining--;};
+ const duration=seconds===300?"5 menit":"15 menit";if(status)status.textContent=`Timer ${duration} berjalan. Timer tidak otomatis menandai sesi selesai.`;tick();jpMorningTimerId=setInterval(tick,1000);
+}
+function completeJapaneseMorning(){
+ const now=new Date(),dow=now.getDay(),key=dateKey(now),plan=jpMorningPlan[dow];
+ if(!plan){alert("Rutinitas Japanese pagi hanya dijadwalkan Senin–Jumat.");return;}
+ if(jpMorningLog[key])return;
+ if(!confirm("Konfirmasi: kamu benar-benar sudah menyelesaikan sesi Japanese hari ini?"))return;
+ jpMorningLog[key]={date:key,title:plan.title,completedAt:new Date().toISOString()};save("mg_jp_morning_log",jpMorningLog);
+ const history=load("mg_history",[]);history.unshift({type:"done",title:"Morning Japanese — "+plan.title,originalDate:key,completedDate:key,recordedAt:new Date().toISOString()});save("mg_history",history);
+ renderJapaneseMorning(now);renderHistory();
+}
+
 function render(){
  const now=new Date(), dow=now.getDay(), item=schedule[dow], todayKey=dateKey(now);
  $("#today").textContent=now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  $("#todayType").textContent=item[0];$("#todayTask").textContent=item[0];$("#todayDesc").textContent=item[1];
  renderAgenda(now);
+ renderJapaneseMorning(now);
  const total=Object.values(tracker).filter(Boolean).length;$("#streakCount").textContent=total+"/30";$("#overallProgress").style.width=Math.min(total/30*100,100)+"%";
- const weekTimes={1:"20.30–21.30",2:"Jam les + review 15m",3:"20.30–21.30",4:"Jam les + review 15m",5:"20.30–21.30",6:"17.00–18.00",0:"10.00–10.45"};
- $("#weekGrid").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="day ${d===2||d===4?"rest":""}"><b>${days[d]}</b><small><strong>${weekTimes[d]}</strong><br>${schedule[d][0]}</small></div>`).join("");
+ const weekTimes={1:"20.30–21.30",2:"Jam les + review 15m",3:"20.30–21.30",4:"Jam les + review 15m",5:"20.30–21.30",6:"20.30 · opsional",0:"Review fleksibel"};
+ $("#weekGrid").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="day ${d===2||d===4||d===6?"rest":""}"><b>${days[d]}</b><small><strong>${weekTimes[d]}</strong><br>${schedule[d][0]}</small></div>`).join("");
  $("#days").innerHTML=Array.from({length:30},(_,i)=>`<div class="task ${tracker[i]?"done":""}"><input type="checkbox" data-day="${i}" id="day${i}" ${tracker[i]?"checked":""}><label for="day${i}">Hari ${i+1}<br><span class="muted">${["Bangun kebiasaan","Kerjakan project","Cari peluang klien"][i%3]}</span></label></div>`).join("");
  $("#trackerCount").textContent=total+" hari";$("#trackerProgress").style.width=Math.min(total/30*100,100)+"%";
  $("#projectTasks").innerHTML=project.map((x,i)=>`<div class="task ${pDone[i]?"done":""}"><input type="checkbox" data-project="${i}" id="p${i}" ${pDone[i]?"checked":""}><label for="p${i}">Hari ${i+1}: ${x}</label></div>`).join("");
@@ -329,6 +546,33 @@ function render(){
  $("#jpTimeStatus").textContent=(js&&je)?"Jam les tersimpan: "+js+"–"+je:"Jam les belum diatur. Isi agar agenda lebih presisi.";
  $("#notifStatus").textContent=("Notification" in window && Notification.permission==="granted")?"Izin aktif":("Notification" in window && Notification.permission==="denied")?"Izin ditolak":"Belum diaktifkan";
 }
+
+const jpModules=[
+ ["Hiragana & Katakana","Kenali dan baca kedua sistem huruf dasar."],
+ ["Vocabulary N5","Kosakata dasar dan contoh kalimat."],
+ ["Kanji N5","Kanji dasar, bacaan, dan contoh penggunaan."],
+ ["Bunpou N5","Pola kalimat dasar dan latihan."],
+ ["Listening N5","Mendengar percakapan lambat dan menangkap informasi."],
+ ["Basic Speaking","Perkenalan, rutinitas, dan percakapan sederhana."],
+ ["N5 Practice & Evaluation","Latihan gabungan dan evaluasi berkala."]
+];
+const careerA=["HTML semantic & accessibility","CSS layout, responsive design","JavaScript fundamentals & DOM","Git dan GitHub workflow","React fundamentals","Coffee Senja portfolio project","Deploy, documentation & case study","Technical English / interview practice"];
+const careerB=["Coding instructor portfolio","Robotics / STEM project portfolio","Lesson plan & classroom evidence","English/Japanese teaching profile","Japan educator job research","CV and teaching experience summary"];
+const jobTasks=["Research lowongan kerja Jepang","Siapkan CV bahasa Inggris","Siapkan CV bahasa Jepang (bertahap)","Siapkan teaching portfolio","Latihan interview","Catat aplikasi dan follow-up"];
+let jpDone=load("mg_japanese",{}), careerDone=load("mg_career",{}), jobDone=load("mg_jobtasks",{}), jobEntries=load("mg_jobentries",[]), japanFund=load("mg_japan_fund",[]), energyChoice=load("mg_energy","");
+function renderNewModules(){
+ const renderChecks=(arr,key,store)=>arr.map((x,i)=>`<div class="task ${store[i]?"done":""}"><input type="checkbox" data-${key}="${i}" ${store[i]?"checked":""}><label>${escapeHtml(x)}</label></div>`).join("");
+ $("#jpModules").innerHTML=jpModules.map((m,i)=>`<div class="module"><h3>${escapeHtml(m[0])}</h3><p class="muted">${escapeHtml(m[1])}</p>${renderChecks(["Materi dipelajari","Latihan dikerjakan","Bisa menjelaskan kembali"],"jpmodule-"+i,jpDone[i]||{})}</div>`).join("");
+ $("#careerA").innerHTML=renderChecks(careerA,"careera",careerDone.A||{});
+ $("#careerB").innerHTML=renderChecks(careerB,"careerb",careerDone.B||{});
+ $("#jobTasks").innerHTML=renderChecks(jobTasks,"jobtask",jobDone);
+ $("#jobEntries").innerHTML=jobEntries.length?jobEntries.map((x,i)=>`<div class="barline"><span>${escapeHtml(x)}</span><button class="btn secondary small" data-removejob="${i}">Hapus</button></div>`).join(""):"<p class='muted'>Belum ada catatan lamaran.</p>";
+ const fundTotal=japanFund.reduce((a,x)=>a+Number(x.amount||0),0);
+ $("#japanFundTotal").textContent=fmt(fundTotal);
+ $("#japanFundLog").innerHTML=japanFund.length?japanFund.slice().reverse().map(x=>`<div class="barline"><span>${escapeHtml(x.date)}</span><b>${fmt(x.amount)}</b></div>`).join(""):"<p class='muted'>Belum ada tabungan tercatat.</p>";
+ $("#jpWeeklyNote").value=load("mg_jp_weekly_note","");
+}
+
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.addEventListener("change",e=>{
  if(e.target.dataset.agenda!==undefined){
@@ -348,6 +592,35 @@ document.addEventListener("change",e=>{
  if(e.target.dataset.igcal!==undefined){const v=load("mg_igcalendar",{});v[e.target.dataset.igcal]=e.target.checked;save("mg_igcalendar",v);render()}
  if(e.target.dataset.igquality!==undefined){const v=load("mg_igquality",{});v[e.target.dataset.igquality]=e.target.checked;save("mg_igquality",v);render()}
 });
+
+document.addEventListener("click",e=>{
+ const energy=e.target.closest("[data-energy]");
+ if(energy){
+  energyChoice=energy.dataset.energy;save("mg_energy",energyChoice);
+  document.querySelectorAll("[data-energy]").forEach(b=>b.classList.toggle("active",b.dataset.energy===energyChoice));
+  $("#energyAdvice").textContent=energyChoice==="low"?"Mode ringan: pilih satu langkah 5–15 menit. Tidak perlu mengejar tugas yang terlewat.":energyChoice==="medium"?"Mode menengah: satu fokus selama sekitar 30 menit.":"Mode fokus: sesi 60 menit jika waktu dan kondisi memungkinkan.";
+ }
+ const remove=e.target.closest("[data-removejob]");
+ if(remove){jobEntries.splice(Number(remove.dataset.removejob),1);save("mg_jobentries",jobEntries);renderNewModules();}
+});
+$("#jpMorningStart").onclick=()=>startJapaneseTimer(900);
+$("#jpMorningQuick").onclick=()=>startJapaneseTimer(300);
+$("#jpMorningComplete").onclick=completeJapaneseMorning;
+
+document.addEventListener("change",e=>{
+ const d=e.target.dataset;
+ const k=Object.keys(d).find(x=>x.startsWith("jpmodule-"));
+ if(k!==undefined){const idx=Number(k.split("-")[1]), sub=Number(d[k]);jpDone[idx]=jpDone[idx]||{};jpDone[idx][sub]=e.target.checked;save("mg_japanese",jpDone);renderNewModules();
+ }
+ if(d.careera!==undefined){careerDone.A=careerDone.A||{};careerDone.A[d.careera]=e.target.checked;save("mg_career",careerDone);renderNewModules();}
+ if(d.careerb!==undefined){careerDone.B=careerDone.B||{};careerDone.B[d.careerb]=e.target.checked;save("mg_career",careerDone);renderNewModules();}
+ if(d.jobtask!==undefined){jobDone[d.jobtask]=e.target.checked;save("mg_jobtasks",jobDone);}
+});
+$("#saveJpWeekly").onclick=()=>{save("mg_jp_weekly_note",$("#jpWeeklyNote").value);$("#jpWeeklyStatus").textContent="Evaluasi tersimpan di perangkat ini."};
+$("#addJobEntry").onclick=()=>{const v=$("#jobEntry").value.trim();if(!v)return;jobEntries.push(v);save("mg_jobentries",jobEntries);$("#jobEntry").value="";renderNewModules()};
+$("#addJapanFund").onclick=()=>{const amount=Number($("#japanFundAmount").value);if(!Number.isFinite(amount)||amount<=0){alert("Masukkan nominal tabungan yang valid.");return}japanFund.push({amount,date:new Date().toLocaleDateString("id-ID")});save("mg_japan_fund",japanFund);$("#japanFundAmount").value="";renderNewModules()};
+if(energyChoice){const b=document.querySelector(`[data-energy="${energyChoice}"]`);if(b)b.classList.add("active");$("#energyAdvice").textContent=energyChoice==="low"?"Mode ringan: pilih satu langkah 5–15 menit.":energyChoice==="medium"?"Mode menengah: satu fokus sekitar 30 menit.":"Mode fokus: sesi 60 menit jika memungkinkan."}
+
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
 $("#saveJapaneseTime").onclick=()=>{
  const s=$("#jpStart").value,e=$("#jpEnd").value;
@@ -358,17 +631,45 @@ $("#saveJapaneseTime").onclick=()=>{
 $("#addIncome").onclick=()=>{const name=$("#incomeName").value.trim(),amount=Number($("#incomeAmount").value),date=$("#incomeDate").value;if(!name||amount<=0||!date){alert("Isi nama proyek, nominal, dan tanggal dengan benar.");return}incomes.push({name,amount,date});save("mg_income",incomes);$("#incomeName").value="";$("#incomeAmount").value="";render()};
 $("#resetTracker").onclick=()=>{if(confirm("Reset semua catatan tracker 30 hari?")){tracker={};save("mg_tracker",tracker);render()}};
 $("#enableNotif").onclick=async()=>{if(!("Notification"in window)){alert("Browser ini tidak mendukung notifikasi.");return}const p=await Notification.requestPermission();render();if(p==="granted")new Notification("MY GROWTH",{body:"Notifikasi aktif. Jadwalkan reminder rutin melalui Google Calendar."})};
-const BACKUP_KEYS=["mg_tracker","mg_project","mg_brand","mg_income","mg_igsetup","mg_igcalendar","mg_igquality","mg_agenda","mg_pending","mg_history","mg_recovery_last_scan","mg_jp_start","mg_jp_end"];
-$("#exportBackup").onclick=()=>{const payload={app:"MY GROWTH",version:1,exportedAt:new Date().toISOString(),data:{}};BACKUP_KEYS.forEach(k=>payload.data[k]=load(k,null));const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="my-growth-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);$("#backupStatus").textContent="Backup berhasil dibuat. Simpan file ini di tempat aman."};
-$("#importBackup").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const payload=JSON.parse(await file.text());if(payload.app!=="MY GROWTH"||!payload.data)throw new Error("File bukan backup MY GROWTH yang valid.");if(!confirm("Impor backup akan mengganti data MY GROWTH di perangkat ini. Lanjutkan?"))return;BACKUP_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(payload.data,k))save(k,payload.data[k])});tracker=load("mg_tracker",{});pDone=load("mg_project",{});bDone=load("mg_brand",{});incomes=load("mg_income",[]);render();$("#backupStatus").textContent="Backup berhasil diimpor."}catch(err){alert(err.message||"Gagal membaca file backup.")}finally{e.target.value=""}};
+// Manual backup: include every MY GROWTH key so new modules are not accidentally omitted.
+function getBackupKeys(){return Object.keys(localStorage).filter(k=>k.startsWith("mg_")).sort()}
+$("#exportBackup").onclick=()=>{
+ const keys=getBackupKeys(), data={};
+ keys.forEach(k=>{try{data[k]=JSON.parse(localStorage.getItem(k))}catch{data[k]=localStorage.getItem(k)}});
+ const payload={app:"MY GROWTH",version:2,exportedAt:new Date().toISOString(),keyCount:keys.length,data};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob), a=document.createElement("a");
+ a.href=url;a.download="my-growth-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $("#backupStatus").textContent=`Backup berhasil dibuat: ${keys.length} data tersimpan. Simpan file JSON ini di Google Drive atau perangkat lain.`;
+};
+$("#importBackup").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const payload=JSON.parse(await file.text());
+  if(payload.app!=="MY GROWTH"||!payload.data||typeof payload.data!=="object"||Array.isArray(payload.data))throw new Error("File bukan backup MY GROWTH yang valid.");
+  const entries=Object.entries(payload.data).filter(([k])=>k.startsWith("mg_"));
+  if(!entries.length)throw new Error("Backup tidak berisi data MY GROWTH.");
+  if(!confirm(`Impor ${entries.length} data dari backup tanggal ${payload.exportedAt||"tidak diketahui"}? Data MY GROWTH saat ini akan ditimpa untuk bagian yang ada di file.`))return;
+  entries.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
+  // Refresh every in-memory state object; otherwise the screen can show stale data after import.
+  tracker=load("mg_tracker",{});pDone=load("mg_project",{});bDone=load("mg_brand",{});incomes=load("mg_income",[]);
+  agendaDone=load("mg_agenda",{});pendingTasks=load("mg_pending",[]);activityHistory=load("mg_history",[]);
+  jpDone=load("mg_japanese",{});careerDone=load("mg_career",{});jobDone=load("mg_jobtasks",{});jobEntries=load("mg_jobentries",[]);japanFund=load("mg_japan_fund",[]);energyChoice=load("mg_energy","");
+  render();renderNewModules();renderAgenda();renderRecovery();renderHistory();
+  $("#backupStatus").textContent=`Import berhasil: ${entries.length} data dipulihkan.`;
+ }catch(err){alert(err.message||"Gagal membaca file backup.")}
+ finally{e.target.value=""}
+};
 let timerId=null,remaining=3600;
-$("#startSession").onclick=()=>{if(timerId){clearInterval(timerId);timerId=null}remaining=3600;const tick=()=>{const m=Math.floor(remaining/60),s=remaining%60;$("#timer").textContent=`Sesi fokus: ${m}:${String(s).padStart(2,"0")}`;if(remaining<=0){clearInterval(timerId);timerId=null;$("#timer").textContent="Sesi selesai. Catat progres lu.";if("Notification"in window&&Notification.permission==="granted")new Notification("MY GROWTH",{body:"Sesi fokus 60 menit selesai. Catat progres hari ini."})}remaining--};tick();timerId=setInterval(tick,1000)};
+$("#startSession").onclick=()=>{if(timerId){clearInterval(timerId);timerId=null}remaining=energyChoice==="low"?600:energyChoice==="medium"?1800:3600;const tick=()=>{const m=Math.floor(remaining/60),s=remaining%60;$("#timer").textContent=`Sesi fokus: ${m}:${String(s).padStart(2,"0")}`;if(remaining<=0){clearInterval(timerId);timerId=null;$("#timer").textContent="Sesi selesai. Catat progres lu.";if("Notification"in window&&Notification.permission==="granted")new Notification("MY GROWTH",{body:"Sesi fokus 60 menit selesai. Catat progres hari ini."})}remaining--};tick();timerId=setInterval(tick,1000)};
 $("#downloadIcs").onclick=()=>{
  const event=(uid,dtstart,dtend,rrule,summary,description)=>[
  "BEGIN:VEVENT",`UID:${uid}@my-growth.local`,`DTSTART;TZID=Asia/Jakarta:${dtstart}`,`DTEND;TZID=Asia/Jakarta:${dtend}`,`RRULE:${rrule}`,`SUMMARY:${summary}`,`DESCRIPTION:${description}`,
  "BEGIN:VALARM","TRIGGER:-PT10M","ACTION:DISPLAY",`DESCRIPTION:${summary} mulai 10 menit lagi`,"END:VALARM","END:VEVENT"
  ].join("\r\n");
  const events=[
+ event("mg-japanese-morning","20261130T070000","20261130T071500","FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR","MY GROWTH — Morning Japanese N5","15 menit: review 5m, latihan 5m, recall 5m."),
  event("mg-weekday-focus","20261104T203000","20261104T213000","FREQ=WEEKLY;BYDAY=MO,WE,FR","MY GROWTH — Coding / Instagram Design","Kerjakan satu tugas coding atau desain konten sesuai agenda harian."),
  event("mg-saturday-portfolio","20261107T170000","20261107T180000","FREQ=WEEKLY;BYDAY=SA","MY GROWTH — Portfolio & Client Hunting","Polish portfolio dan cari satu calon klien UMKM."),
  event("mg-sunday-review","20261108T100000","20261108T104500","FREQ=WEEKLY;BYDAY=SU","MY GROWTH — Publish & Weekly Review","Publish atau jadwalkan konten, review progres, lalu istirahat.")
@@ -381,15 +682,16 @@ if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator
 // For reliable reminders while the app is closed, import the included .ics into Google Calendar.
 function checkEveningReminder(){
  const n=new Date(), key="mg_reminder_"+dateKey(n), d=n.getDay(), hm=n.getHours()*60+n.getMinutes();
- const due=(d===1||d===3||d===5)&&hm===1230 || d===6&&hm===1020 || d===0&&hm===600;
+ const due=(d>=1&&d<=5&&hm===420) || ((d===1||d===3||d===5)&&hm===1230) || d===6&&hm===1020 || d===0&&hm===600;
  if(due && !localStorage.getItem(key) && "Notification"in window && Notification.permission==="granted"){
-   const title=d===6?"Portfolio & Client Hunting":d===0?"Publish & Weekly Review":d===5?"Instagram Design":"Coding KOPI SENJA";
-   new Notification("MY GROWTH — "+title,{body:"Buka agenda hari ini dan mulai dari langkah pertama."});
+   const title=hm===420?"Morning Japanese":d===6?"Portfolio & Client Hunting":d===0?"Publish & Weekly Review":d===5?"Instagram Design":"Coding KOPI SENJA";
+   new Notification("MY GROWTH — "+title,{body:hm===420?"Mulai 15 menit Japanese N5. Review, latihan, lalu recall.":"Buka agenda hari ini dan mulai dari langkah pertama."});
    localStorage.setItem(key,"1");
  }
 }
 checkEveningReminder();setInterval(checkEveningReminder,30000);
 scanMissedTasks();
+renderNewModules();
 render();setInterval(()=>renderAgenda(new Date()),60000);
 </script>
 </body></html>
